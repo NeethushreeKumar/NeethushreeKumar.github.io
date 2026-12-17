@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation checker</title>
+<meta name="claude:search" content="An interactive reconciliation tool. Paste a source extract and a reporting extract, choose the key and value columns, and it reports rows missing on either side, value mismatches, duplicate keys, net variance and gross variance, with a tolerance setting and key normalisation. Runs entirely in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d10; --surface:#14181d; --raised:#1b2026; --line:#262c33;
+  --text:#e9e7e3; --dim:#99a0a9; --faint:#6b747d;
+  --accent:#dcc8a4; --accent-dim:#776848; --warn:#e8a23c; --bad:#e8625c; --ok:#4fd1a5;
+  --sans:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:52px 0 26px}
+.eyebrow{font:500 .7rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 18px}
+.top h1{font-size:clamp(2rem,4.6vw,2.9rem)}
+.top p{max-width:64ch;margin:18px 0 0;color:var(--dim)}
+.back{display:inline-block;margin-top:22px;font:500 .88rem/1 var(--sans);text-decoration:none}
+.back:hover{text-decoration:underline}
+</style>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Live demo · Neethushree Kumar</p>
+    <h1>Reconciliation checker</h1>
+    <p>Two extracts of the same thing that don't agree — a source system and a reporting layer. This finds where they diverge: rows missing on either side, values that differ, keys counted twice, and the difference between a variance that nets to nothing and one that actually is nothing. It's the check I run before a report is trusted.</p>
+    <a class="back" href="/">← Back to my site</a>
+  </div>
+</header>
+
+<style>
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pane h3{margin:0 0 4px;font:700 1rem/1.3 var(--sans);letter-spacing:-.015em}
+.pane .sub{margin:0 0 13px;font:400 .72rem/1.5 var(--mono);color:var(--faint)}
+textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:13px;color:var(--text);font:400 .8rem/1.6 var(--mono);white-space:pre;overflow-x:auto}
+textarea:focus{border-color:var(--accent-dim);outline:none}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;
+  display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-end;margin-bottom:26px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:148px}
+.field label{font:500 .64rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+select,input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  color:var(--text);font:400 .9rem var(--sans);min-width:148px}
+select:focus,input:focus{border-color:var(--accent-dim);outline:none}
+.check{display:flex;align-items:center;gap:9px;font-size:.88rem;color:var(--dim);cursor:pointer;padding-bottom:11px}
+.check input{accent-color:var(--accent);width:16px;height:16px}
+.btn{font:600 .9rem/1 var(--sans);padding:12px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#1a1611}
+.btn-primary:hover{background:#ebdcbf}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+.btn-ghost:hover{border-color:var(--faint);color:var(--text)}
+.spacer{flex:1}
+@media(max-width:760px){.panes{grid-template-columns:1fr}}
+</style>
+<section>
+  <div class="wrap">
+    <div class="panes">
+      <div class="pane">
+        <h3>Source extract</h3>
+        <p class="sub">What the system of record says</p>
+        <textarea id="srcText" spellcheck="false" aria-label="Source extract CSV"></textarea>
+      </div>
+      <div class="pane">
+        <h3>Reporting extract</h3>
+        <p class="sub">What the report is showing</p>
+        <textarea id="repText" spellcheck="false" aria-label="Reporting extract CSV"></textarea>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="field"><label for="keyCol">Key column</label><select id="keyCol"></select></div>
+      <div class="field"><label for="valCol">Value column</label><select id="valCol"></select></div>
+      <div class="field"><label for="tol">Tolerance</label><input type="number" id="tol" value="0.01" step="0.01" min="0"></div>
+      <label class="check"><input type="checkbox" id="norm" checked> Normalise keys (trim, ignore case)</label>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" id="run" type="button">Reconcile</button>
+      <button class="btn btn-ghost" id="sample" type="button">Reset sample</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.results[hidden]{display:none}
+.verdict{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-left-width:3px;
+  border-radius:12px;padding:17px 20px;margin-bottom:22px;background:var(--surface)}
+.verdict.bad{border-left-color:var(--bad)} .verdict.ok{border-left-color:var(--ok)}
+.verdict b{display:block;font-size:1.02rem;margin-bottom:5px}
+.verdict span{color:var(--dim);font-size:.93rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:26px}
+.tile{background:var(--bg);padding:18px}
+.tile b{display:block;font:800 1.5rem/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:7px;font:400 .62rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.tile b.ok{color:var(--ok)} .tile b.bad{color:var(--bad)} .tile b.warn{color:var(--warn)} .tile b.acc{color:var(--accent)}
+h2.sec{font-size:1.12rem;margin:0 0 14px}
+.findings{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:9px}
+.findings li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-left-width:3px;border-radius:10px;padding:13px 16px;font-size:.93rem;color:var(--dim)}
+.findings li.bad{border-left-color:var(--bad)} .findings li.warn{border-left-color:var(--warn)}
+.findings li.ok{border-left-color:var(--ok)} .findings li.info{border-left-color:var(--accent-dim)}
+.findings .tag{font:500 .6rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;
+  background:var(--raised);color:var(--dim);flex:none;margin-top:1px}
+.findings li.bad .tag{color:var(--bad)} .findings li.warn .tag{color:var(--warn)}
+.findings li.ok .tag{color:var(--ok)} .findings li.info .tag{color:var(--accent)}
+.findings b{color:var(--text);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:30px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.82rem}
+td.num.pos{color:var(--ok)} td.num.neg{color:var(--bad)}
+.pill{font:500 .6rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--raised)}
+.pill.miss{color:var(--bad)} .pill.extra{color:var(--warn)} .pill.diff{color:var(--accent)} .pill.dup{color:var(--warn)}
+.empty{padding:20px;color:var(--faint);font-size:.92rem}
+.foot{padding:36px 0 60px;font:400 .74rem/1.7 var(--mono);color:var(--faint);text-align:center}
+</style>
+<section class="results" id="results" hidden>
+  <div class="wrap">
+    <div id="verdict"></div>
+    <div class="tiles" id="tiles"></div>
+    <h2 class="sec">What to look at</h2>
+    <ul class="findings" id="findings"></ul>
+    <h2 class="sec">Discrepancies</h2>
+    <div class="tablewrap"><table id="diffs">
+      <thead><tr><th>Key</th><th>Issue</th><th>Source</th><th>Reporting</th><th>Difference</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<p class="foot">Built by Neethushree Kumar · runs locally in your browser</p>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+
+  const SRC = `invoice,branch,net_amount
+INV-1001,Manchester,1240.00
+INV-1002,Leeds,880.50
+INV-1003,Manchester,1420.00
+INV-1004,Bristol,312.75
+INV-1005,Glasgow,2045.60
+INV-1006,Leeds,744.20
+INV-1007,Manchester,1890.00
+INV-1008,Bristol,455.10
+INV-1009,Glasgow,1120.00
+INV-1010,Leeds,678.40
+INV-1011,Manchester,990.25
+INV-1012,Bristol,1375.80`;
+
+  const REP = `invoice,branch,net_amount
+INV-1001,Manchester,1240.00
+INV-1002,Leeds,880.50
+INV-1003,Manchester,1240.00
+INV-1004,Bristol,312.75
+INV-1005,Glasgow,2045.61
+INV-1006,Leeds,744.20
+INV-1008,Bristol,455.10
+INV-1009,Glasgow,1120.00
+INV-1009,Glasgow,1120.00
+INV-1010,Leeds,678.40
+ inv-1011 ,Manchester,990.25
+INV-1012,Bristol,1375.80
+INV-1013,Leeds,529.90`;
+
+  /* ---------- CSV ---------- */
+  function sniff(t){
+    const line=(t.split(/\r?\n/)[0]||''), c={',':0,';':0,'\t':0}; let q=false;
+    for (const ch of line){ if (ch==='"') q=!q; else if (!q && ch in c) c[ch]++; }
+    return Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+  }
+  function parse(text){
+    const d=sniff(text), rows=[]; let row=[], f='', q=false, i=0;
+    while (i<text.length){
+      const ch=text[i];
+      if (q){ if (ch==='"'){ if (text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=ch; }
+      else if (ch==='"') q=true;
+      else if (ch===d){ row.push(f); f=''; }
+      else if (ch==='\n'){ row.push(f); rows.push(row); row=[]; f=''; }
+      else if (ch!=='\r') f+=ch;
+      i++;
+    }
+    if (f.length||row.length){ row.push(f); rows.push(row); }
+    const clean = rows.filter(r => r.length>1 || (r[0]||'').trim()!=='');
+    if (!clean.length) return {header:[], rows:[]};
+    return { header: clean[0].map(h=>h.trim()), rows: clean.slice(1) };
+  }
+  const toNum = v => { const n = parseFloat(String(v).replace(/[, £$€]/g,'')); return isNaN(n)?null:n; };
+  const money = n => (n<0?'-':'') + '£' + Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  /* ---------- column pickers ---------- */
+  function fillCols(){
+    const a = parse($('srcText').value), b = parse($('repText').value);
+    const common = a.header.filter(h => b.header.includes(h));
+    const keySel = $('keyCol'), valSel = $('valCol');
+    const prevKey = keySel.value, prevVal = valSel.value;
+    keySel.textContent=''; valSel.textContent='';
+    common.forEach(h => {
+      const o1=document.createElement('option'); o1.value=h; o1.textContent=h; keySel.appendChild(o1);
+      const o2=document.createElement('option'); o2.value=h; o2.textContent=h; valSel.appendChild(o2);
+    });
+    if (!common.length) return;
+    // key = most unique column; value = most numeric column
+    let bestKey=common[0], bestU=-1, bestVal=common[0], bestN=-1;
+    common.forEach(h=>{
+      const i=a.header.indexOf(h);
+      const vals=a.rows.map(r=>(r[i]??'').trim()).filter(Boolean);
+      const u=vals.length?new Set(vals).size/vals.length:0;
+      if (u>bestU){ bestU=u; bestKey=h; }
+      const n=vals.filter(v=>toNum(v)!==null).length/(vals.length||1);
+      if (n>bestN){ bestN=n; bestVal=h; }
+    });
+    keySel.value = common.includes(prevKey) ? prevKey : bestKey;
+    valSel.value = common.includes(prevVal) ? prevVal : (bestVal===keySel.value && common.length>1
+      ? common.find(h=>h!==keySel.value) : bestVal);
+  }
+
+  /* ---------- render helpers ---------- */
+  function tile(host,v,l,tone){
+    const d=document.createElement('div'); d.className='tile';
+    const b=document.createElement('b'); if(tone) b.className=tone; b.textContent=v;
+    const s=document.createElement('span'); s.textContent=l;
+    d.append(b,s); host.appendChild(d);
+  }
+  function find(host,tone,tag,parts){
+    const li=document.createElement('li'); li.className=tone;
+    const t=document.createElement('span'); t.className='tag'; t.textContent=tag;
+    const p=document.createElement('span');
+    parts.forEach(x=>{
+      if (typeof x==='string') p.appendChild(document.createTextNode(x));
+      else { const b=document.createElement('b'); b.textContent=x.b; p.appendChild(b); }
+    });
+    li.append(t,p); host.appendChild(li);
+  }
+  function row(tb, key, issue, cls, a, b, diff){
+    const tr=document.createElement('tr');
+    const c1=document.createElement('td'); c1.textContent=key; tr.appendChild(c1);
+    const c2=document.createElement('td'); const sp=document.createElement('span');
+    sp.className='pill '+cls; sp.textContent=issue; c2.appendChild(sp); tr.appendChild(c2);
+    const c3=document.createElement('td'); c3.className='num'; c3.textContent=a; tr.appendChild(c3);
+    const c4=document.createElement('td'); c4.className='num'; c4.textContent=b; tr.appendChild(c4);
+    const c5=document.createElement('td'); c5.className='num' + (diff.n>0?' pos':diff.n<0?' neg':'');
+    c5.textContent=diff.t; tr.appendChild(c5);
+    tb.appendChild(tr);
+  }
+
+  /* ---------- reconcile ---------- */
+  function run(){
+    const a=parse($('srcText').value), b=parse($('repText').value);
+    const key=$('keyCol').value, val=$('valCol').value;
+    const tol=Math.abs(parseFloat($('tol').value)||0);
+    const normalise=$('norm').checked;
+    const res=$('results'); res.hidden=false;
+    $('tiles').textContent=''; $('findings').textContent=''; $('verdict').textContent='';
+    $('diffs').querySelector('tbody').textContent='';
+
+    if (!a.header.length || !b.header.length || !key || !val){
+      find($('findings'),'bad','Input',['Both extracts need a header row and at least one shared column.']);
+      return;
+    }
+    const norm = k => normalise ? k.trim().toLowerCase() : k;
+    const ki=[a.header.indexOf(key), b.header.indexOf(key)];
+    const vi=[a.header.indexOf(val), b.header.indexOf(val)];
+
+    function index(rows, kIdx, vIdx){
+      const m=new Map(); let dupes=0, total=0;
+      rows.forEach(r=>{
+        const raw=(r[kIdx]??'');
+        const k=norm(raw);
+        if (!k) return;
+        const n=toNum(r[vIdx]);
+        if (n!==null) total+=n;
+        if (m.has(k)){ const e=m.get(k); e.count++; e.sum+=(n??0); dupes++; }
+        else m.set(k,{raw:raw.trim(), count:1, sum:(n??0)});
+      });
+      return {m, dupes, total};
+    }
+    const A=index(a.rows, ki[0], vi[0]);
+    const B=index(b.rows, ki[1], vi[1]);
+
+    // recovered-by-normalisation count
+    let recovered=0;
+    if (normalise){
+      const rawA=new Set(a.rows.map(r=>(r[ki[0]]??'')).filter(Boolean));
+      const rawB=new Set(b.rows.map(r=>(r[ki[1]]??'')).filter(Boolean));
+      [...rawA].forEach(k=>{ if (!rawB.has(k) && B.m.has(norm(k))) recovered++; });
+    }
+
+    const missing=[], extra=[], diffs=[], dupKeys=[];
+    let matched=0, grossVar=0;
+    A.m.forEach((ea,k)=>{
+      if (!B.m.has(k)){ missing.push({k, ea}); return; }
+      const eb=B.m.get(k);
+      matched++;
+      if (eb.count>1 || ea.count>1) dupKeys.push({k, ea, eb});
+      const d=eb.sum-ea.sum;
+      if (Math.abs(d)>tol) diffs.push({k, ea, eb, d});
+      grossVar+=Math.abs(d);
+    });
+    B.m.forEach((eb,k)=>{ if (!A.m.has(k)) extra.push({k, eb}); });
+
+    const netVar=B.total-A.total;
+    const missSum=missing.reduce((s,x)=>s+x.ea.sum,0);
+    const extraSum=extra.reduce((s,x)=>s+x.eb.sum,0);
+    const issues=missing.length+extra.length+diffs.length+dupKeys.length;
+
+    // verdict
+    const v=document.createElement('div');
+    v.className='verdict ' + (issues ? 'bad' : 'ok');
+    const vb=document.createElement('b');
+    const vs=document.createElement('span');
+    if (!issues){
+      vb.textContent='Reconciled.';
+      vs.textContent='Every key matches and every value agrees within tolerance. This extract can be trusted.';
+    } else {
+      vb.textContent = issues + ' discrepanc' + (issues===1?'y':'ies') + ' found.';
+      vs.textContent = Math.abs(netVar) <= tol && grossVar > tol
+        ? 'The totals net to almost nothing, which is the dangerous case — errors in both directions are cancelling each other out. Look at the gross variance, not the net.'
+        : 'The reporting layer does not agree with the source. Details below.';
+    }
+    const vd=document.createElement('div'); vd.append(vb,vs); v.appendChild(vd);
+    $('verdict').appendChild(v);
+
+    const t=$('tiles');
+    tile(t, String(A.m.size), 'Keys in source');
+    tile(t, String(B.m.size), 'Keys in reporting');
+    tile(t, String(matched), 'Matched', matched===A.m.size && !extra.length ? 'ok' : '');
+    tile(t, String(missing.length), 'Missing from report', missing.length?'bad':'ok');
+    tile(t, String(extra.length), 'Not in source', extra.length?'warn':'ok');
+    tile(t, String(diffs.length), 'Value mismatches', diffs.length?'acc':'ok');
+    tile(t, money(netVar), 'Net variance', Math.abs(netVar)<=tol?'ok':'bad');
+    tile(t, money(grossVar+Math.abs(missSum)+Math.abs(extraSum)), 'Gross variance',
+         grossVar+Math.abs(missSum)+Math.abs(extraSum)>tol?'bad':'ok');
+
+    const f=$('findings');
+    if (Math.abs(netVar)<=tol && (grossVar>tol || missing.length || extra.length))
+      find(f,'bad','Offsetting',['Net variance is ',{b:money(netVar)},' but gross variance is ',
+        {b:money(grossVar+Math.abs(missSum)+Math.abs(extraSum))},'. A total that balances is not the same as a report that is right.']);
+    if (missing.length) find(f,'bad','Missing',[{b:String(missing.length)},' key(s) in the source never reach the report, worth ',
+      {b:money(missSum)},'. Usually a filter or a join dropping rows.']);
+    if (extra.length) find(f,'warn','Unexpected',[{b:String(extra.length)},' key(s) appear in the report but not the source, worth ',
+      {b:money(extraSum)},'. Either the source extract is too narrow, or the report is picking up something it should not.']);
+    if (dupKeys.length) find(f,'warn','Duplicates',[{b:String(dupKeys.length)},' key(s) appear more than once on one side. Anything summing this will double count.']);
+    if (diffs.length) find(f,'info','Values',[{b:String(diffs.length)},' key(s) match but carry different values beyond the ',
+      {b:String(tol)},' tolerance. Check the measure definition before assuming the data is wrong.']);
+    if (recovered) find(f,'info','Keys',[{b:String(recovered)},' key(s) matched only after trimming spaces and ignoring case. Without normalisation they would look missing — a false variance that sends people hunting for nothing.']);
+    if (!f.children.length) find(f,'ok','Clear',['Nothing to action.']);
+
+    const tb=$('diffs').querySelector('tbody');
+    missing.forEach(x=> row(tb, x.ea.raw, 'Missing', 'miss', money(x.ea.sum), '—', {n:-x.ea.sum, t:money(-x.ea.sum)}));
+    extra.forEach(x=> row(tb, x.eb.raw, 'Not in source', 'extra', '—', money(x.eb.sum), {n:x.eb.sum, t:money(x.eb.sum)}));
+    diffs.forEach(x=> row(tb, x.ea.raw, 'Value differs', 'diff', money(x.ea.sum), money(x.eb.sum), {n:x.d, t:money(x.d)}));
+    dupKeys.forEach(x=> row(tb, x.ea.raw, 'Duplicate key', 'dup',
+      x.ea.count+'×', x.eb.count+'×', {n:0, t:'—'}));
+    if (!tb.children.length){
+      const tr=document.createElement('tr'); const td=document.createElement('td');
+      td.colSpan=5; td.className='empty'; td.textContent='No discrepancies.';
+      tr.appendChild(td); tb.appendChild(tr);
+    }
+    res.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function loadSample(){
+    $('srcText').value=SRC; $('repText').value=REP;
+    $('tol').value='0.01'; $('norm').checked=true;
+    fillCols(); run();
+  }
+  $('run').addEventListener('click', run);
+  $('sample').addEventListener('click', loadSample);
+  ['srcText','repText'].forEach(id => $(id).addEventListener('change', fillCols));
+  $('norm').addEventListener('change', run);
+  loadSample();
+})();
+</script>
+</body>
+</html>

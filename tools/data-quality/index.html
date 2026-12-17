@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality profiler</title>
+<meta name="claude:search" content="An interactive data quality profiler. Paste or drop a CSV and it reports row and column counts, inferred types, completeness, distinct values, duplicate rows, blank patterns and numeric outliers, then lists the checks that failed. Runs entirely in the browser; nothing is uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d10; --surface:#14181d; --raised:#1b2026; --line:#262c33;
+  --text:#e9e7e3; --dim:#99a0a9; --faint:#6b747d;
+  --accent:#dcc8a4; --accent-dim:#776848; --warn:#e8a23c; --bad:#e8625c;
+  --sans:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:52px 0 30px}
+.eyebrow{font:500 .7rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 18px}
+.top h1{font-size:clamp(2rem,4.6vw,2.9rem)}
+.top p{max-width:60ch;margin:18px 0 0;color:var(--dim)}
+.back{display:inline-block;margin-top:22px;font:500 .88rem/1 var(--sans);text-decoration:none}
+.back:hover{text-decoration:underline}
+</style>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Live demo · Neethushree Kumar</p>
+    <h1>Data quality profiler</h1>
+    <p>Drop in a CSV and this runs the checks I run before trusting a report: completeness, duplicates, type consistency, blank patterns and numeric outliers. Everything happens in your browser — nothing is uploaded anywhere.</p>
+    <a class="back" href="/">← Back to my site</a>
+  </div>
+</header>
+
+<style>
+.io{padding:14px 0 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.btn{font:600 .9rem/1 var(--sans);padding:11px 18px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.btn-primary{background:var(--accent);color:#1a1611}
+.btn-primary:hover{background:#ebdcbf}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+.btn-ghost:hover{border-color:var(--faint);color:var(--text)}
+.spacer{flex:1}
+.drop{position:relative}
+textarea{width:100%;min-height:170px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:14px;color:var(--text);font:400 .84rem/1.6 var(--mono);white-space:pre;overflow-x:auto}
+textarea:focus{border-color:var(--accent-dim);outline:none}
+.drop.over textarea{border-color:var(--accent);background:#0f1519}
+.hint{margin:10px 0 0;font:400 .74rem/1.6 var(--mono);color:var(--faint)}
+</style>
+<section class="io">
+  <div class="wrap">
+    <div class="card">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="run" type="button">Run checks</button>
+        <button class="btn btn-ghost" id="sample" type="button">Load messy sample</button>
+        <button class="btn btn-ghost" id="clear" type="button">Clear</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="pick" type="button">Choose file…</button>
+        <input type="file" id="file" accept=".csv,.tsv,text/csv,text/plain" hidden>
+      </div>
+      <div class="drop" id="drop">
+        <textarea id="input" spellcheck="false" aria-label="CSV data" placeholder="Paste CSV here, or drag a file onto this box."></textarea>
+      </div>
+      <p class="hint">Comma, semicolon or tab delimited. Quoted fields supported. First row is treated as the header.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.results[hidden]{display:none}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
+.sum{background:var(--bg);padding:20px}
+.sum b{display:block;font:800 1.7rem/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sum span{display:block;margin-top:8px;font:400 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.sum b.ok{color:var(--accent)} .sum b.warn{color:var(--warn)} .sum b.bad{color:var(--bad)}
+h2.sec{font-size:1.15rem;margin:30px 0 14px}
+.findings{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.findings li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-left-width:3px;border-radius:10px;padding:13px 16px;font-size:.93rem}
+.findings li.pass{border-left-color:var(--accent-dim)}
+.findings li.warn{border-left-color:var(--warn)}
+.findings li.bad{border-left-color:var(--bad)}
+.findings .tag{font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;
+  background:var(--raised);color:var(--dim);flex:none;margin-top:1px}
+.findings li.warn .tag{color:var(--warn)} .findings li.bad .tag{color:var(--bad)} .findings li.pass .tag{color:var(--accent)}
+.findings b{color:var(--text);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.88rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.82rem}
+.meter{display:inline-block;width:74px;height:6px;border-radius:999px;background:var(--raised);overflow:hidden;vertical-align:-1px;margin-right:9px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.meter i.warn{background:var(--warn)} .meter i.bad{background:var(--bad)}
+.type{font:500 .62rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);
+  background:var(--raised);padding:5px 8px;border-radius:6px}
+.err{background:var(--surface);border:1px solid var(--bad);border-radius:12px;padding:16px;color:var(--text);font-size:.93rem}
+.foot{padding:40px 0 60px;font:400 .74rem/1.7 var(--mono);color:var(--faint);text-align:center}
+</style>
+<section class="results" id="results" hidden>
+  <div class="wrap">
+    <div id="err"></div>
+    <div class="summary" id="summary"></div>
+    <h2 class="sec">What failed</h2>
+    <ul class="findings" id="findings"></ul>
+    <h2 class="sec">Column profile</h2>
+    <div class="tablewrap"><table id="profile">
+      <thead><tr><th>Column</th><th>Type</th><th>Complete</th><th>Distinct</th><th>Blank</th><th>Min</th><th>Max</th><th>Outliers</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<p class="foot">Built by Neethushree Kumar · runs locally in your browser</p>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const input=$('input'), results=$('results'), drop=$('drop');
+
+  const SAMPLE = `order_id,customer,branch,order_date,qty,unit_price,total,cost_centre
+10001,Hartley Builders,Manchester,2026-11-03,12,24.50,294.00,CC-104
+10002,Vance & Co,Leeds,2026-11-03,4,88.00,352.00,CC-110
+10003,Hartley Builders,Manchester,2026-11-04,,24.50,,CC-104
+10004,Orrell Trade,Bristol,2026-11-04,7,31.20,218.40,
+10005,Vance & Co,Leeds,03/11/2026,9,88.00,792.00,CC-110
+10006,Orrell Trade,bristol,2026-11-05,3,31.20,93.60,CC-121
+10002,Vance & Co,Leeds,2026-11-03,4,88.00,352.00,CC-110
+10007,Kirkby Supplies,Glasgow,2026-11-05,2,19.99,39.98,CC-133
+10008,Hartley Builders,Manchester,2026-11-06,6,24.50,147.00,CC-104
+10009,Kirkby Supplies,Glasgow,2026-11-06,1,19.99,19.99,
+10010,Orrell Trade,Bristol,2026-11-07,8,31.20,249.60,CC-121
+10011,Vance & Co,Leeds,2026-11-07,5,88.00,440.00,CC-110
+10012,Hartley Builders,Manchester,2026-11-08,11,24.50,269.50,CC-104
+10013,Kirkby Supplies,Glasgow,2026-11-08,4,19.99,79.96,CC-133
+10014,Orrell Trade,Bristol,2026-11-09,2400,31.20,74880.00,CC-121
+10015,Vance & Co,,2026-11-09,6,88.00,528.00,CC-110`;
+
+  /* ---------- CSV parsing ---------- */
+  function sniff(text){
+    const line = text.split(/\r?\n/)[0] || '';
+    const counts = {',':0,';':0,'\t':0};
+    let q=false;
+    for (const ch of line){
+      if (ch === '"') q = !q;
+      else if (!q && ch in counts) counts[ch]++;
+    }
+    return Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  }
+  function parse(text, d){
+    const rows=[]; let row=[], field='', q=false, i=0;
+    while (i < text.length){
+      const c = text[i];
+      if (q){
+        if (c === '"'){ if (text[i+1] === '"'){ field+='"'; i++; } else q=false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === d){ row.push(field); field=''; }
+      else if (c === '\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else if (c !== '\r') field += c;
+      i++;
+    }
+    if (field.length || row.length){ row.push(field); rows.push(row); }
+    return rows.filter(r => r.length > 1 || (r[0] || '').trim() !== '');
+  }
+
+  /* ---------- typing ---------- */
+  const NUM = /^-?[\d,]*\.?\d+$/;
+  const ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const DMY = /^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}$/;
+  const toNum = v => parseFloat(String(v).replace(/,/g,''));
+
+  function classify(values){
+    let num=0, iso=0, dmy=0, filled=0;
+    for (const v of values){
+      const s = String(v).trim();
+      if (!s) continue;
+      filled++;
+      if (NUM.test(s)) num++;
+      else if (ISO.test(s)) iso++;
+      else if (DMY.test(s)) dmy++;
+    }
+    if (!filled) return {type:'empty', mixed:false};
+    if (num === filled) return {type:'number', mixed:false};
+    if (iso + dmy === filled && iso && dmy) return {type:'date', mixed:true};
+    if (iso === filled || dmy === filled) return {type:'date', mixed:false};
+    if (num/filled > 0.8) return {type:'number', mixed:true};
+    return {type:'text', mixed:false};
+  }
+
+  function quartiles(ns){
+    const s=[...ns].sort((a,b)=>a-b), q=p=>{
+      const i=(s.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i);
+      return s[lo] + (s[hi]-s[lo])*(i-lo);
+    };
+    return {q1:q(.25), q3:q(.75)};
+  }
+
+  /* ---------- rendering ---------- */
+  const esc = s => String(s);
+  function cell(tr, text, cls){
+    const td=document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = text;
+    tr.appendChild(td);
+    return td;
+  }
+  function tile(host, value, label, tone){
+    const d=document.createElement('div'); d.className='sum';
+    const b=document.createElement('b'); if (tone) b.className=tone; b.textContent=value;
+    const s=document.createElement('span'); s.textContent=label;
+    d.append(b,s); host.appendChild(d);
+  }
+  function finding(host, tone, tag, parts){
+    const li=document.createElement('li'); li.className=tone;
+    const t=document.createElement('span'); t.className='tag'; t.textContent=tag;
+    const p=document.createElement('span');
+    parts.forEach(x=>{
+      if (typeof x === 'string') p.appendChild(document.createTextNode(x));
+      else { const b=document.createElement('b'); b.textContent=x.b; p.appendChild(b); }
+    });
+    li.append(t,p); host.appendChild(li);
+  }
+
+  function run(){
+    const text = input.value.trim();
+    const errBox = $('err'); errBox.textContent='';
+    results.hidden = false;
+    $('summary').textContent=''; $('findings').textContent='';
+    $('profile').querySelector('tbody').textContent='';
+
+    if (!text){
+      const d=document.createElement('div'); d.className='err';
+      d.textContent='Nothing to check — paste some CSV or load the sample.';
+      errBox.appendChild(d); return;
+    }
+    const d = sniff(text);
+    const rows = parse(text, d);
+    if (rows.length < 2){
+      const e=document.createElement('div'); e.className='err';
+      e.textContent='Could not read that as a table. It needs a header row and at least one data row.';
+      errBox.appendChild(e); return;
+    }
+
+    const header = rows[0].map((h,i)=> h.trim() || ('column_' + (i+1)));
+    const body = rows.slice(1);
+    const width = header.length;
+
+    const ragged = body.filter(r => r.length !== width).length;
+    const seen = new Map(); let dupes = 0;
+    body.forEach(r => {
+      const k = r.join('\u0001');
+      if (seen.has(k)) dupes++; else seen.set(k, true);
+    });
+
+    const cols = header.map((name, i) => {
+      const vals = body.map(r => (r[i] ?? '').trim());
+      const filled = vals.filter(v => v !== '');
+      const blank = vals.length - filled.length;
+      const { type, mixed } = classify(vals);
+      const distinct = new Set(filled).size;
+      const caseDupes = type === 'text'
+        ? new Set(filled.map(v=>v.toLowerCase())).size !== distinct : false;
+      let min='—', max='—', outliers=0;
+      if (type === 'number'){
+        const ns = filled.map(toNum).filter(n => !isNaN(n));
+        if (ns.length){
+          min = String(Math.min(...ns)); max = String(Math.max(...ns));
+          const {q1,q3} = quartiles(ns), iqr = q3-q1;
+          if (iqr > 0){
+            const lo = q1 - 1.5*iqr, hi = q3 + 1.5*iqr;
+            outliers = ns.filter(n => n < lo || n > hi).length;
+          }
+        }
+      }
+      return { name, type, mixed, blank, filled: filled.length, total: vals.length,
+               distinct, caseDupes, min, max, outliers,
+               completeness: vals.length ? filled.length/vals.length : 0 };
+    });
+
+    const totalCells = body.length * width;
+    const blankCells = cols.reduce((a,c)=>a+c.blank,0);
+    const complete = totalCells ? 1 - blankCells/totalCells : 1;
+    const failed = cols.filter(c => c.blank || c.mixed || c.outliers || c.caseDupes).length + (dupes?1:0) + (ragged?1:0);
+
+    const sum = $('summary');
+    tile(sum, String(body.length), 'Rows');
+    tile(sum, String(width), 'Columns');
+    tile(sum, (complete*100).toFixed(1) + '%', 'Cells populated',
+         complete > .98 ? 'ok' : complete > .9 ? 'warn' : 'bad');
+    tile(sum, String(dupes), 'Duplicate rows', dupes ? 'bad' : 'ok');
+    tile(sum, String(failed), 'Checks failed', failed ? 'warn' : 'ok');
+
+    const f = $('findings');
+    if (ragged) finding(f,'bad','Structure',[{b:String(ragged)},' row(s) do not have ',{b:String(width)},' fields. The file is likely to load wrong or silently shift columns.']);
+    if (dupes) finding(f,'bad','Duplicates',[{b:String(dupes)},' fully duplicated row(s). Anything summing this data will overstate it.']);
+    cols.forEach(c=>{
+      if (c.filled === 0) finding(f,'bad','Empty',['Column ',{b:c.name},' has no values at all.']);
+      else if (c.blank) finding(f, c.completeness < .9 ? 'bad':'warn','Completeness',
+        [{b:c.name},' is missing ',{b:String(c.blank)},' value(s) — ',{b:(c.completeness*100).toFixed(1)+'%'},' populated.']);
+      if (c.mixed) finding(f,'warn','Consistency',
+        [{b:c.name},' mixes formats within one column. Looks like ',{b:c.type},', but not every value parses the same way.']);
+      if (c.caseDupes) finding(f,'warn','Standardisation',
+        [{b:c.name},' has values that differ only by capitalisation. These will split in a group-by.']);
+      if (c.outliers) finding(f,'warn','Outliers',
+        [{b:c.name},' has ',{b:String(c.outliers)},' value(s) beyond 1.5×IQR. Worth confirming before they move a total.']);
+    });
+    if (!f.children.length) finding(f,'pass','Clear',['No completeness, duplication, consistency or outlier issues found in this extract.']);
+
+    const tb = $('profile').querySelector('tbody');
+    cols.forEach(c=>{
+      const tr=document.createElement('tr');
+      cell(tr, c.name);
+      const td=cell(tr,''); const sp=document.createElement('span'); sp.className='type';
+      sp.textContent = c.mixed ? c.type + ' · mixed' : c.type; td.appendChild(sp);
+      const ctd=cell(tr,''); const m=document.createElement('span'); m.className='meter';
+      const bar=document.createElement('i');
+      bar.style.width = (c.completeness*100).toFixed(0) + '%';
+      if (c.completeness < .9) bar.className='bad'; else if (c.completeness < 1) bar.className='warn';
+      m.appendChild(bar); ctd.appendChild(m);
+      ctd.appendChild(document.createTextNode((c.completeness*100).toFixed(1) + '%'));
+      cell(tr, String(c.distinct), 'num');
+      cell(tr, String(c.blank), 'num');
+      cell(tr, c.min, 'num');
+      cell(tr, c.max, 'num');
+      cell(tr, String(c.outliers), 'num');
+      tb.appendChild(tr);
+    });
+    results.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  $('run').addEventListener('click', run);
+  $('sample').addEventListener('click', ()=>{ input.value = SAMPLE; run(); });
+  $('clear').addEventListener('click', ()=>{ input.value=''; results.hidden = true; input.focus(); });
+  $('pick').addEventListener('click', ()=> $('file').click());
+  $('file').addEventListener('change', e=>{
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { input.value = String(r.result); run(); };
+    r.readAsText(file);
+  });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e=>{
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { input.value = String(r.result); run(); };
+    r.readAsText(file);
+  });
+
+  input.value = SAMPLE;
+  run();
+})();
+</script>
+</body>
+</html>

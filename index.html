@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neethushree Kumar</title>
+<meta name="claude:search" content="A personal website for a business intelligence and data analyst based in Manchester. Dark and type-led, with a portrait, headline achievement figures, an AI assistant that answers questions about her background, four working principles, ERP and AI engineering write-ups, switchable sample dashboards on synthetic data, a timeline of roles and education, and project cards linking to three live browser tools she built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Committed dark. Amber is the only colour, reserved for verified figures. Mono carries provenance. */
+:root{
+  --bg:#0b0d10; --surface:#14181d; --raised:#1b2026; --line:#262c33;
+  --text:#e9e7e3; --dim:#99a0a9; --faint:#6b747d;
+  --amber:#dcc8a4; --amber-dim:#776848;
+  --sans:"Archivo",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.eyebrow{font:500 .72rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 22px}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+.navbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:rgba(20,24,29,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:14px;padding:11px 14px 11px 20px}
+.brand{font-weight:700;font-size:.98rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--dim);font-weight:400}
+.brand .sur{color:var(--dim);font-weight:400}
+.navlinks{display:flex;align-items:center;gap:2px}
+.navlinks a{font-size:.88rem;color:var(--dim);text-decoration:none;padding:7px 11px;border-radius:8px;transition:color .18s,background .18s}
+.navlinks a:hover,.navlinks a:focus-visible{color:var(--text);background:var(--raised)}
+.navlinks a.active{color:var(--text);background:var(--raised)}
+.navlinks a.cta{background:var(--text);color:var(--bg);font-weight:600;margin-left:6px}
+.navlinks a.cta.active{background:var(--text)}
+.navlinks a.cta:hover{background:var(--amber)}
+.navlinks{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.navlinks::-webkit-scrollbar{display:none}
+@media(max-width:1040px){.navbar{padding:9px 11px 9px 16px;gap:12px}
+  .navlinks a{font-size:.82rem;padding:6px 9px}}
+@media(max-width:860px){.brand .sur{display:none}
+  .navlinks a{font-size:.78rem;padding:6px 7px}}
+@media(max-width:560px){.navlinks a:not(.cta){display:none}}
+</style>
+<nav class="nav"><div class="wrap"><div class="navbar">
+  <a class="brand" href="#top">Neethushree <span class="sur">Kumar</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#approach">Approach</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Experience</a>
+    <a href="#projects">Projects</a>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</div></div></nav>
+
+<style>
+.hero{padding:160px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.2vw,4.8rem)}
+.hero h1 .fade{color:var(--faint)}
+.lede{max-width:46ch;margin:26px 0 0;font-size:1.05rem;color:var(--dim)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-size:.93rem;font-weight:600;text-decoration:none;transition:background .18s,border-color .18s,color .18s;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn-primary{background:var(--amber);color:#1a1611}
+.btn-primary:hover{background:#ebdcbf}
+.btn-ghost{border-color:var(--line);color:var(--dim);background:transparent}
+.btn-ghost:hover{border-color:var(--faint);color:var(--text)}
+.portrait{position:relative}
+.portrait img{width:100%;height:clamp(380px,52vh,500px);object-fit:cover;object-position:50% 26%;border-radius:18px;border:1px solid var(--line);filter:saturate(.92) contrast(1.02)}
+.chip{position:absolute;left:-18px;bottom:28px;background:rgba(20,24,29,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-family:var(--mono);max-width:84%}
+.chip b{display:block;font:500 .78rem/1.3 var(--mono);color:var(--text);letter-spacing:.02em}
+.chip span{display:block;font-size:.7rem;color:var(--faint);margin-top:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:8px;vertical-align:1px}
+@media(max-width:900px){.hero{padding:132px 0 64px}.hero-grid{grid-template-columns:1fr;gap:44px}.portrait{max-width:420px}.chip{left:12px}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.32s}.d5{animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rise d1">Business intelligence · Data quality · AI engineering</p>
+      <h1 class="rise d2">I find out why<br>the numbers<br><span class="fade">don't agree.</span></h1>
+      <p class="lede rise d3">I build the reporting businesses make decisions on, and I trace the discrepancies back to where they started. Half of a two-person BI function inside an ERP migration by day; building AI-assisted safety software the rest of the time.</p>
+      <div class="hero-actions rise d4">
+        <a class="btn btn-primary" href="#dashboards">See the work</a>
+        <a class="btn btn-ghost" href="#ask">Ask my assistant</a>
+      </div>
+    </div>
+    <div class="portrait rise d5">
+      <img src="portrait.jpg" alt="Neethushree Kumar" width="720" height="900">
+      <div class="chip">
+        <b><span class="dot"></span>Business Intelligence</b>
+        <span>ERP reporting · Data quality · Manchester</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.stats{padding:0 0 88px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--bg);padding:30px 26px;min-width:0}
+.stat b{display:block;font-size:clamp(2.1rem,3.2vw,3rem);font-weight:800;letter-spacing:-.035em;color:var(--amber);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.stat b.word{font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:-.025em;white-space:normal;overflow-wrap:normal;hyphens:none}
+.stat .what{display:block;margin-top:12px;font-size:.95rem;font-weight:500}
+.stat .src{display:block;margin-top:7px;font:400 .68rem/1.5 var(--mono);color:var(--faint)}
+@media(max-width:900px){.statgrid{grid-template-columns:repeat(2,1fr)}.stat{padding:24px 20px}}
+@media(max-width:560px){.stat{padding:20px 16px}.stat b{font-size:1.85rem}.stat b.word{font-size:1.5rem}.stat .what{font-size:.88rem;margin-top:9px}}
+@media(max-width:340px){.statgrid{grid-template-columns:1fr}}
+</style>
+<section class="stats">
+  <div class="wrap">
+    <p class="eyebrow">Achievements · every figure says where it came from</p>
+    <div class="statgrid">
+      <div class="stat"><b>99.37%</b><span class="what">Classification accuracy</span><span class="src">SVM vs MLP vs CNN · MSc · 2024</span></div>
+      <div class="stat"><b>96%</b><span class="what">Prediction accuracy</span><span class="src">Price + sentiment model · MSc · 2024</span></div>
+      <div class="stat"><b>+15%</b><span class="what">Reporting accuracy</span><span class="src">Validation controls · TSMG · 2024 to 2025</span></div>
+      <div class="stat"><b>4</b><span class="what">Safety apps engineered</span><span class="src">Android + Firebase + LLM · 2026</span></div>
+      <div class="stat"><b class="word">Distinction</b><span class="what">MSc Data Science</span><span class="src">Nottingham Trent · 2024</span></div>
+      <div class="stat"><b>£2,000</b><span class="what">National scholarship</span><span class="src">Top 10% nationwide · VTU</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.ask{padding:84px 0}
+.ask-shell{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:780px}
+.ask-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.ask-head h2{font-size:1.32rem;font-weight:700;letter-spacing:-.02em}
+.ask-sub{margin:0 0 22px;font-size:.93rem;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:400 .8rem/1 var(--sans);background:var(--raised);border:1px solid var(--line);color:var(--dim);
+  padding:9px 13px;border-radius:999px;cursor:pointer;transition:border-color .18s,color .18s}
+.chips button:hover{border-color:var(--amber-dim);color:var(--text)}
+.ask-form{display:flex;gap:10px}
+.ask-form input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:13px 15px;color:var(--text);font:400 .95rem var(--sans)}
+.ask-form input::placeholder{color:var(--faint)}
+.ask-form input:focus{border-color:var(--amber-dim);outline:none}
+.answer{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:.96rem;color:var(--dim);white-space:pre-wrap;min-height:1px}
+.answer:empty{display:none}
+.ask-note{margin:16px 0 0;font:400 .72rem/1.6 var(--mono);color:var(--faint)}
+#askPanel[hidden]{display:none}
+@media(max-width:560px){.ask-form{flex-direction:column}.ask-shell{padding:22px}}
+</style>
+<section class="ask" id="ask">
+  <div class="wrap">
+    <p class="eyebrow">Ask</p>
+    <div class="ask-shell" id="askPanel" hidden>
+      <div class="ask-head">
+        <span class="dot"></span>
+        <h2>Ask about my work</h2>
+      </div>
+      <p class="ask-sub">Ask what I've built, which tools I use, or whether I'd fit a role you're hiring for.</p>
+      <div class="chips" id="askChips">
+        <button type="button">What ERP reporting has she built?</button>
+        <button type="button">Tell me about the safety app work</button>
+        <button type="button">Is she a fit for a data quality role?</button>
+        <button type="button">What's her strongest technical skill?</button>
+      </div>
+      <form class="ask-form" id="askForm">
+        <input id="askInput" type="text" autocomplete="off" placeholder="Ask a question…" aria-label="Ask a question about Neethushree's work">
+        <button class="btn btn-primary" type="submit" id="askSend">Ask</button>
+      </form>
+      <div class="answer" id="askAnswer" aria-live="polite"></div>
+      <p class="ask-note">Answers to the questions I'm asked most. For anything else, email me and I'll reply myself.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.band{padding:88px 0}
+.statement{font-size:clamp(1.8rem,4.2vw,2.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:19ch}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-grid p{margin:0 0 18px;color:var(--dim)}
+.about-grid p:last-child{margin-bottom:0}
+.about-grid strong{color:var(--text);font-weight:600}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px}.band{padding:68px 0}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 class="statement">Reporting is only useful if someone trusts it.</h2>
+    </div>
+    <div>
+      <p>I work across the join between an ERP system and the reports people read. That means SQL, data modelling and dashboards, but the part that matters is quieter: agreeing what a measure should actually mean, documenting the rules, and chasing a discrepancy back through the mapping until it's fixed at source rather than patched in the output.</p>
+      <p>At Eurocell I'm <strong>one of two people building a BI function from nothing</strong>, inside a migration to IFS Cloud and GenetiQ. Alongside that I engineer AI-assisted safety applications, built with Android, Firebase, LLM classification and human-in-the-loop moderation, where the same instinct applies: a system that publishes an unverified alert is worse than no system.</p>
+      <p>I hold an <strong>MSc in Data Science with Distinction</strong> from Nottingham Trent and a BEng in Electronics and Communication. The engineering half shows up more often than you'd expect: sensors, signals and IoT data behave differently from sales ledgers.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.pipe{margin-top:48px;padding-top:38px;border-top:1px solid var(--line)}
+.pipe-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:8px}
+.pipe-head h3{font-size:1.24rem;font-weight:800;letter-spacing:-.025em}
+.pipe-head .note{font:400 .68rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.pipe > p.cap{margin:0 0 30px;color:var(--dim);font-size:.95rem;max-width:68ch}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
+.stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin-right:22px}
+.stage:last-child{margin-right:0}
+.stage::after{content:"";position:absolute;right:-22px;top:50%;width:22px;height:1px;background:var(--line)}
+.stage:last-child::after{display:none}
+.stage .n{display:block;font:500 .62rem/1 var(--mono);letter-spacing:.14em;color:var(--amber);margin-bottom:10px}
+.stage h4{margin:0 0 4px;font:700 .98rem/1.25 var(--sans);letter-spacing:-.015em}
+.stage .what{display:block;font:400 .64rem/1.4 var(--mono);color:var(--faint);margin-bottom:12px}
+.stage ul{margin:0;padding-left:14px;list-style:none}
+.stage li{position:relative;font-size:.83rem;line-height:1.5;color:var(--dim);margin-bottom:8px}
+.stage li:last-child{margin-bottom:0}
+.stage li::before{content:"";position:absolute;left:-14px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--amber-dim)}
+.stage.out{border-color:var(--amber-dim)}
+.gate-strip{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:22px;padding:16px 20px;
+  background:var(--raised);border:1px solid var(--line);border-radius:12px}
+.gate-strip b{font:500 .64rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);flex:none}
+.gate-strip span{font-size:.88rem;color:var(--dim)}
+@media(max-width:980px){.stages{grid-template-columns:1fr 1fr}.stage{margin-right:0;margin-bottom:14px}
+  .stage::after{display:none}}
+@media(max-width:560px){.stages{grid-template-columns:1fr}}
+.approach{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s}
+.ap:hover{border-color:var(--amber-dim)}
+.apn{display:block;font:500 .72rem/1 var(--mono);letter-spacing:.14em;color:var(--amber);margin-bottom:14px}
+.ap h3{font-size:1.14rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:11px}
+.ap p{margin:0;color:var(--dim);font-size:.94rem}
+@media(max-width:780px){.approach{grid-template-columns:1fr}}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.feature h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:18px}
+.feature .intro{color:var(--dim);margin:0 0 22px}
+.feature strong{color:var(--text);font-weight:600}
+.arch{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;font-family:var(--mono)}
+.arch h4{margin:0 0 16px;font:500 .68rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.step{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0;padding-bottom:0}
+.step i{flex:none;width:22px;height:22px;border-radius:6px;background:var(--raised);color:var(--amber);
+  font:500 .68rem/22px var(--mono);text-align:center;font-style:normal}
+.step div{font-size:.8rem;line-height:1.5;color:var(--dim)}
+.step div b{display:block;color:var(--text);font-weight:500;margin-bottom:2px}
+.step.gate i{background:var(--amber);color:#1a1611}
+.ships{list-style:none;margin:22px 0 0;padding:0}
+.ships li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:.94rem}
+.ships li:last-child{border-bottom:0}
+.ships b{color:var(--text);font-weight:600}
+.aside{margin-top:24px;border-left:2px solid var(--amber-dim);padding:4px 0 4px 18px;color:var(--dim);font-size:.94rem}
+@media(max-width:860px){.feature{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="band" id="approach">
+  <div class="wrap">
+    <p class="eyebrow">Approach</p>
+    <h2 class="statement" style="max-width:20ch;margin-bottom:16px">Four habits that keep reporting honest.</h2>
+    <p style="max-width:58ch;margin:0 0 42px;color:var(--dim)">Most of what goes wrong in reporting isn't technical. These are the things I do first, and they are the reason my numbers hold up when somebody checks them.</p>
+    <div class="approach">
+      <article class="ap">
+        <span class="apn">01</span>
+        <h3>Agree the definition before building the measure</h3>
+        <p>Nearly every argument about a report turns out to be an argument about what the number means. Is margin weighted by value or averaged across branches? Does this total include deposits? Settle it with the people who own the answer, write it down, and the build becomes the easy part.</p>
+      </article>
+      <article class="ap">
+        <span class="apn">02</span>
+        <h3>Fix it at source, and say so out loud</h3>
+        <p>A discrepancy patched in the output comes back. I trace it to where the mapping actually breaks and fix it there. When the problem sits in someone else's report, I raise it with them rather than quietly rebuilding around it, including the time that meant telling a colleague their live report was running on stale data.</p>
+      </article>
+      <article class="ap">
+        <span class="apn">03</span>
+        <h3>Make the unsafe path impossible</h3>
+        <p>Not unlikely: impossible. On live safety applications that meant a fully isolated test environment before a single feature, and a human approval gate that high-severity alerts cannot route around. The constraint goes into the architecture, not into a note asking people to be careful.</p>
+      </article>
+      <article class="ap">
+        <span class="apn">04</span>
+        <h3>Write it down so it survives me</h3>
+        <p>Report logic, exclusions, validation rules, naming conventions, what was tested and signed off. A report nobody can explain is a report nobody should trust, and whoever inherits it deserves better than archaeology.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="band" id="erp">
+  <div class="wrap">
+    <p class="eyebrow">ERP &amp; business intelligence</p>
+    <div class="feature">
+      <div>
+        <h2>Most reporting bugs are decisions nobody wrote down.</h2>
+        <p class="intro">I build reporting on <strong>IFS Cloud and GenetiQ (iQ)</strong> for a multi-branch business going through an ERP migration. The technical work, meaning Workflow Queries, DataDrills, Control Desks, calculated measures and drill-down dimensions, is the part that takes the least time. The part that decides whether anyone trusts the output is agreeing what a measure means, then writing it down so it survives the next person.</p>
+        <ul class="ships">
+          <li><b>Finding the right source</b>: an ERP ships dozens of near-identical reports and amount fields. Picking the one that actually represents invoiced net sales, rather than the one with a familiar name, is the difference between a report that reconciles and one that quietly doesn't.</li>
+          <li><b>Weighting margin correctly</b>: gross margin in a footer has to be total margin over total sales, not the average of the branch percentages. The averaged version looks plausible and is wrong, and it is the error I check for first in any inherited report.</li>
+          <li><b>Filtering at query level</b>: non-trading lines such as deposits are excluded in the query, not after aggregation. Filter in the wrong place and the rows look right while the totals don't.</li>
+          <li><b>Relative dates, never hard-coded</b>: a scheduled report with a fixed date range keeps running and keeps being wrong. Relative date tokens mean yesterday still means yesterday in six months.</li>
+          <li><b>Reconciling hierarchies</b>: product category codes and the product hierarchy don't agree with each other. Mapping them deliberately, rather than assuming, is what stops a category split from silently dropping sales.</li>
+          <li><b>Validating rollups</b>: line level to branch to grand total, checked explicitly, before anything is handed over.</li>
+          <li><b>Diagnosing instead of working around</b>: several capabilities that looked missing turned out to be permission-blocked. Finding that out saved rebuilding something that already existed.</li>
+        </ul>
+      </div>
+      <div class="arch">
+        <h4>Reporting estate review</h4>
+        <div class="step"><i>1</i><div><b>Audited nine report files</b>Mapped what the existing BI estate already covered, end to end</div></div>
+        <div class="step"><i>2</i><div><b>Found the white space</b>Two real gaps: working-day-adjusted month-end pacing, and customer churn and retention</div></div>
+        <div class="step"><i>3</i><div><b>Prioritised by time to value</b>Pacing first, because the field needed already existed and was simply unused</div></div>
+        <div class="step gate"><i>!</i><div><b>Escalated, not rebuilt</b>An existing report was found running on stale data. Flagged to its owner rather than quietly replaced.</div></div>
+        <div class="step"><i>4</i><div><b>Worked to a convention</b>Consistent build naming and sandbox-first development, so the estate stays legible</div></div>
+        <div class="step"><i>5</i><div><b>Delivered</b>Daily sales and margin, region and branch performance, partner order and delivery tracking, procurement</div></div>
+      </div>
+    </div>
+
+    <div class="pipe">
+      <div class="pipe-head">
+        <h3>How a report actually gets built</h3>
+        <span class="note">Diagram, not a screenshot</span>
+      </div>
+      <p class="cap">The chain from the system of record to something somebody signs off. Most of the judgement sits in stages two and three. Get those wrong and every number downstream is confidently incorrect.</p>
+      <div class="stages">
+        <div class="stage">
+          <span class="n">01</span>
+          <h4>Source</h4>
+          <span class="what">ERP base report</span>
+          <ul>
+            <li>Identify which of several near-identical reports holds invoiced net sales</li>
+            <li>Confirm the amount field, not the one with the friendliest name</li>
+            <li>Check the grain: one row per invoice line</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <span class="n">02</span>
+          <h4>Workflow Query</h4>
+          <span class="what">SQL · joins · filters</span>
+          <ul>
+            <li>Exclusions applied here, not after aggregation</li>
+            <li>Relative date tokens instead of hard-coded ranges</li>
+            <li>Joins checked for fan-out before anything is summed</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <span class="n">03</span>
+          <h4>Measures</h4>
+          <span class="what">Calculated fields</span>
+          <ul>
+            <li>Margin weighted by value, never averaged across branches</li>
+            <li>Definitions agreed with the owner and written down</li>
+            <li>Footer totals recomputed, not summed from the rows above</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <span class="n">04</span>
+          <h4>Dimensions</h4>
+          <span class="what">DataDrill</span>
+          <ul>
+            <li>Division, region, branch, product family</li>
+            <li>Category codes reconciled against the product hierarchy</li>
+            <li>Drill paths that answer the next question, not just the first</li>
+          </ul>
+        </div>
+        <div class="stage out">
+          <span class="n">05</span>
+          <h4>Output</h4>
+          <span class="what">Control Desk · scheduled report</span>
+          <ul>
+            <li>Interactive desk where people explore</li>
+            <li>Scheduled background report where they just need the number</li>
+            <li>Naming convention so the estate stays legible</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gate-strip">
+        <b>Before handover</b>
+        <span>Rollups validated line → branch → grand total · reconciled against source · definitions signed off · logic and exclusions documented for whoever inherits it</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="safety">
+  <div class="wrap">
+    <p class="eyebrow">AI engineering</p>
+    <div class="feature">
+      <div>
+        <h2>Safety apps that never publish an unchecked alert.</h2>
+        <p class="intro">I engineer a portfolio of <strong>four public-safety Android applications</strong>: student, college, female and football safety, built on Firebase with LLM-assisted classification behind them. The applications are live, with real users, which sets the hardest constraint in the project: nothing I build may touch production data, users or notifications.</p>
+        <p class="intro">So the first thing I delivered wasn't a feature. It was a <strong>fully isolated test stack</strong>: its own Firebase project, its own authentication, database, storage, functions and messaging, a separate Android application identity and visible test branding, so a mistake in development can never reach a real person's phone.</p>
+        <ul class="ships">
+          <li><b>Source ingestion</b>: approved external feeds monitored, then classified, located, severity-scored and de-duplicated before anything is drafted.</li>
+          <li><b>Report moderation</b>: incoming reports passed through AI moderation and classification, with duplicates caught before review.</li>
+          <li><b>Human approval gate</b>: severity scored 1 to 10 against configurable thresholds; high and critical alerts can never be published without a person approving them.</li>
+          <li><b>Secure by construction</b>: the model is called only from the backend, never with keys shipped inside the app, and output is validated as structured JSON server-side.</li>
+          <li><b>Four apps, one pattern</b>: student, college, female and football safety, each with its own codebase, built on a shared architecture so a fix in one is a fix everywhere.</li>
+          <li><b>Sequenced to be safe</b>: development environment first, then the existing app running against the test backend, then the backend itself, and only then the AI automations. The order is the risk control.</li>
+          <li><b>Three automations</b>: approved external sources monitored and triaged; inbound reports moderated and classified; and a verified-content workflow with an approval queue, publishing step and audit log behind both.</li>
+          <li><b>Disciplined delivery</b>: protected main branch, development and feature branches, and no experimental work anywhere near the live codebase.</li>
+          <li><b>No invented facts</b>: where the model isn't certain, it stores <i>unknown</i> rather than guessing. In a safety product, a confident wrong answer is the failure mode that matters.</li>
+        </ul>
+        <p class="aside">I was offered the CTO role on the back of this work.</p>
+      </div>
+      <div class="arch">
+        <h4>Alert pipeline</h4>
+        <div class="step"><i>1</i><div><b>Ingest</b>Approved sources: police, council, university, local news, RSS</div></div>
+        <div class="step"><i>2</i><div><b>Classify</b>Category, location, severity 1 to 10, confidence score</div></div>
+        <div class="step"><i>3</i><div><b>De-duplicate</b>Matched against recent and open incidents</div></div>
+        <div class="step"><i>4</i><div><b>Draft</b>Notification written, never sent</div></div>
+        <div class="step gate"><i>✓</i><div><b>Human approval</b>Required above threshold. No exceptions for high or critical.</div></div>
+        <div class="step"><i>5</i><div><b>Publish</b>Location-targeted delivery, with an audit record</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.dashnote{display:flex;gap:10px;align-items:flex-start;background:var(--raised);border:1px solid var(--line);
+  border-radius:10px;padding:13px 16px;margin-bottom:26px;max-width:760px}
+.dashnote span{font:400 .8rem/1.6 var(--mono);color:var(--dim)}
+.dashnote b{color:var(--amber);font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:500 .84rem/1 var(--sans);background:transparent;border:1px solid var(--line);color:var(--dim);
+  padding:10px 15px;border-radius:999px;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.tabs button:hover{color:var(--text);border-color:var(--faint)}
+.tabs button[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#1a1611}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:.82rem;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.sw{width:18px;height:0;border-top:2px solid var(--amber);flex:none}
+.sw.dash{border-top-style:dashed;opacity:.65}
+.sw.grey{border-top-style:dashed;border-top-color:#2b333b}
+.tabpanel[hidden]{display:none}
+.dashgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;overflow:hidden}
+.pchrome{display:flex;align-items:center;gap:7px;margin:-22px -22px 18px;padding:9px 14px;background:#10151a;border-bottom:1px solid var(--line)}
+.pchrome i{width:7px;height:7px;border-radius:50%;background:#2b333b;flex:none}
+.pchrome span{font:400 .62rem/1 var(--mono);color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.panel h3{font-size:1.02rem;font-weight:700;letter-spacing:-.015em}
+.panel .tagline{font:400 .68rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.panel .cap{margin:0 0 18px;font-size:.84rem;color:var(--faint)}
+.kpis{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:20px}
+.kpi b{display:block;font:800 1.45rem/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:5px;font:400 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.kpi .up{color:var(--amber)}
+.bars{display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:86px 1fr 54px;gap:12px;align-items:center;font-size:.82rem}
+.bar .nm{color:var(--dim)}
+.bar .track{display:block;height:7px;background:var(--raised);border-radius:999px;overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--amber);border-radius:999px}
+.bar .fill.lo{background:var(--amber-dim)}
+.bar .pc{text-align:right;font-family:var(--mono);font-size:.78rem;color:var(--text);font-variant-numeric:tabular-nums}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.qrow:last-child{border-bottom:0;padding-bottom:0}
+.qrow .nm{color:var(--dim)}
+.qrow .st{font:500 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.st.pass{background:rgba(220,200,164,.15);color:var(--amber)}
+.st.watch{background:var(--raised);color:var(--dim)}
+@media(max-width:860px){.dashgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="dashboards">
+  <div class="wrap">
+    <p class="eyebrow">Dashboards</p>
+    <div class="dashnote">
+      <span><b>Synthetic data.</b> These are rebuilt to show the reporting patterns I design: the measures, the breakdowns and the control checks. The figures are invented and no employer or client data appears anywhere on this site.</span>
+    </div>
+    <p style="margin:0 0 22px"><a class="repo" href="/tools/data-quality/" style="font-size:.92rem">Try my data quality profiler live →</a><a class="repo" href="/tools/reconciliation/" style="font-size:.92rem;margin-left:20px">Try my reconciliation checker →</a></p>
+    <div class="tabs" role="tablist" aria-label="Sample dashboards">
+      <button type="button" role="tab" aria-selected="true" aria-controls="dash-sales" id="tab-sales">Sales performance</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="dash-delivery" id="tab-delivery">Delivery &amp; exceptions</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="dash-pacing" id="tab-pacing">Month-end pacing</button>
+    </div>
+
+    <div class="tabpanel" id="dash-sales" role="tabpanel" aria-labelledby="tab-sales">
+      <div class="dashgrid">
+        <div class="panel">
+          <div class="pchrome"><i></i><i></i><i></i><span>sales_performance · region view</span></div>
+          <div class="panel-top"><h3>Sales performance by region</h3><span class="tagline">Sample</span></div>
+          <p class="cap">Daily sales and margin, filterable by division, region and branch. Margin is value-weighted, not an average of percentages, the distinction that usually causes the first argument with finance.</p>
+          <div class="kpis">
+            <div class="kpi"><b>£4.82m</b><span>MTD sales</span></div>
+            <div class="kpi"><b>31.4%</b><span>Gross margin</span></div>
+            <div class="kpi"><b class="up">+6.1%</b><span>vs last year</span></div>
+            <div class="kpi"><b>94%</b><span>Of pacing target</span></div>
+          </div>
+          <div class="bars">
+            <div class="bar"><span class="nm">North West</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="pc">£1.21m</span></div>
+            <div class="bar"><span class="nm">Midlands</span><span class="track"><span class="fill" style="width:74%"></span></span><span class="pc">£1.02m</span></div>
+            <div class="bar"><span class="nm">South East</span><span class="track"><span class="fill" style="width:69%"></span></span><span class="pc">£0.95m</span></div>
+            <div class="bar"><span class="nm">Scotland</span><span class="track"><span class="fill lo" style="width:46%"></span></span><span class="pc">£0.63m</span></div>
+            <div class="bar"><span class="nm">South West</span><span class="track"><span class="fill lo" style="width:36%"></span></span><span class="pc">£0.49m</span></div>
+            <div class="bar"><span class="nm">Wales</span><span class="track"><span class="fill lo" style="width:38%"></span></span><span class="pc">£0.52m</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="pchrome"><i></i><i></i><i></i><span>dq_controls · pre-release checks</span></div>
+          <div class="panel-top"><h3>Data quality controls</h3><span class="tagline">Sample</span></div>
+          <p class="cap">The checks that run before a report is trusted. Anything failing is escalated to the data owner, not corrected in the output.</p>
+          <div class="qrow"><span class="nm">Source to reporting variance</span><span class="st pass">0.00</span></div>
+          <div class="qrow"><span class="nm">Orphaned product mappings</span><span class="st pass">None</span></div>
+          <div class="qrow"><span class="nm">Duplicate invoice lines</span><span class="st pass">None</span></div>
+          <div class="qrow"><span class="nm">Missing cost centre</span><span class="st watch">14 rows</span></div>
+          <div class="qrow"><span class="nm">Measure definitions signed off</span><span class="st pass">Yes</span></div>
+          <div class="qrow"><span class="nm">Refresh completed</span><span class="st pass">06:12</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="dash-delivery" role="tabpanel" aria-labelledby="tab-delivery" hidden>
+      <div class="dashgrid">
+        <div class="panel">
+          <div class="pchrome"><i></i><i></i><i></i><span>partner_orders · delivery tracking</span></div>
+          <div class="panel-top"><h3>Partner orders and delivery</h3><span class="tagline">Sample</span></div>
+          <p class="cap">Recurring reporting for a trade account: open orders, delivery notes, overdues and credits. Built as exception tracking rather than a margin report. What matters is which orders are late, not what they earned.</p>
+          <div class="kpis">
+            <div class="kpi"><b>1,284</b><span>Open orders</span></div>
+            <div class="kpi"><b>96.2%</b><span>On time</span></div>
+            <div class="kpi"><b>37</b><span>Overdue</span></div>
+            <div class="kpi"><b>0.8%</b><span>Credit rate</span></div>
+          </div>
+          <div class="bars">
+            <div class="bar"><span class="nm">Delivered</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="pc">1,187</span></div>
+            <div class="bar"><span class="nm">In transit</span><span class="track"><span class="fill" style="width:28%"></span></span><span class="pc">60</span></div>
+            <div class="bar"><span class="nm">Picking</span><span class="track"><span class="fill lo" style="width:18%"></span></span><span class="pc">34</span></div>
+            <div class="bar"><span class="nm">Overdue</span><span class="track"><span class="fill lo" style="width:12%"></span></span><span class="pc">37</span></div>
+            <div class="bar"><span class="nm">On hold</span><span class="track"><span class="fill lo" style="width:6%"></span></span><span class="pc">11</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="pchrome"><i></i><i></i><i></i><span>exceptions · grouped by cause</span></div>
+          <div class="panel-top"><h3>Exception reasons</h3><span class="tagline">Sample</span></div>
+          <p class="cap">Why an order missed its date. Grouping by cause is what turns a late-delivery list into something operations can act on.</p>
+          <div class="qrow"><span class="nm">Stock not allocated</span><span class="st watch">14</span></div>
+          <div class="qrow"><span class="nm">Awaiting customer confirmation</span><span class="st watch">9</span></div>
+          <div class="qrow"><span class="nm">Carrier delay</span><span class="st watch">7</span></div>
+          <div class="qrow"><span class="nm">Credit hold</span><span class="st watch">4</span></div>
+          <div class="qrow"><span class="nm">Address or data error</span><span class="st watch">3</span></div>
+          <div class="qrow"><span class="nm">Resolved this week</span><span class="st pass">52</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="dash-pacing" role="tabpanel" aria-labelledby="tab-pacing" hidden>
+      <div class="dashgrid">
+        <div class="panel">
+          <div class="pchrome"><i></i><i></i><i></i><span>pacing · working-day adjusted</span></div>
+          <div class="panel-top"><h3>Month-end sales pacing</h3><span class="tagline">Sample</span></div>
+          <p class="cap">Projection adjusted for working days rather than calendar days. A month with four Mondays and a bank holiday does not pace like the one before it, and a straight-line forecast quietly lies about both.</p>
+          <div class="kpis">
+            <div class="kpi"><b>12 / 21</b><span>Working days</span></div>
+            <div class="kpi"><b>£4.82m</b><span>Actual to date</span></div>
+            <div class="kpi"><b>£8.41m</b><span>Projected close</span></div>
+            <div class="kpi"><b class="up">−£0.29m</b><span>vs target</span></div>
+          </div>
+          <svg viewBox="0 0 560 170" preserveAspectRatio="none" style="width:100%;height:170px" role="img" aria-label="Sample pacing chart: actual tracking slightly below target">
+            <g stroke="#2b333b" stroke-width="1">
+              <line x1="0" y1="20" x2="560" y2="20"/><line x1="0" y1="62" x2="560" y2="62"/>
+              <line x1="0" y1="104" x2="560" y2="104"/><line x1="0" y1="146" x2="560" y2="146"/>
+            </g>
+            <polyline points="0,146 50,132 100,120 150,106 200,94 250,80 300,68 350,56 400,44 450,34 500,26 560,16" fill="none" stroke="#2b333b" stroke-width="2" stroke-dasharray="6 5"/>
+            <path d="M0 146 L50 134 L100 124 L150 112 L200 100 L250 88 L300 78 V170 H0Z" fill="var(--amber)" opacity=".12"/>
+            <polyline points="0,146 50,134 100,124 150,112 200,100 250,88 300,78" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+            <polyline points="300,78 350,66 400,55 450,45 500,37 560,28" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>
+            <circle cx="300" cy="78" r="4.5" fill="var(--amber)"/>
+          </svg>
+          <div class="legend">
+            <span><i class="sw solid"></i>Actual to today <b>£4.82m</b></span>
+            <span><i class="sw dash"></i>Projected close <b>£8.41m</b></span>
+            <span><i class="sw grey"></i>Target <b>£8.70m</b></span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="pchrome"><i></i><i></i><i></i><span>pacing_by_branch</span></div>
+          <div class="panel-top"><h3>Branch pacing</h3><span class="tagline">Sample</span></div>
+          <p class="cap">Where the shortfall actually sits. A single headline number hides the fact that most branches are on track.</p>
+          <div class="qrow"><span class="nm">Manchester Central</span><span class="st pass">108%</span></div>
+          <div class="qrow"><span class="nm">Leeds</span><span class="st pass">103%</span></div>
+          <div class="qrow"><span class="nm">Birmingham</span><span class="st pass">99%</span></div>
+          <div class="qrow"><span class="nm">Bristol</span><span class="st watch">91%</span></div>
+          <div class="qrow"><span class="nm">Glasgow</span><span class="st watch">84%</span></div>
+          <div class="qrow"><span class="nm">Cardiff</span><span class="st watch">78%</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-34px;top:28px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--faint)}
+.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 26px;transition:border-color .2s}
+.tl-card:hover{border-color:var(--amber-dim)}
+.tl-head{display:flex;justify-content:space-between;gap:22px;align-items:flex-start}
+.tl-card h3{font-size:1.18rem;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.tl-org{margin:6px 0 0;color:var(--dim);font-size:.96rem}
+.tl-meta{margin:4px 0 0;font:400 .76rem/1.5 var(--mono);color:var(--faint)}
+.tl-when{flex:none;text-align:right;font:400 .78rem/1.6 var(--mono);color:var(--faint);white-space:nowrap}
+.ebadge{display:inline-block;margin-top:9px;font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+.tl-sum{margin:16px 0 0;color:var(--dim);font-size:.96rem}
+.tl-more{margin-top:14px}
+.tl-more summary{cursor:pointer;list-style:none;font:600 .86rem/1 var(--sans);color:var(--text);display:inline-flex;align-items:center;gap:7px}
+.tl-more summary::-webkit-details-marker{display:none}
+.tl-more summary::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--amber);border-bottom:1.5px solid var(--amber);
+  transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.tl-more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.tl-more summary:hover{color:var(--amber)}
+.tl-more ul{margin:14px 0 0;padding-left:17px;color:var(--dim);font-size:.93rem}
+.tl-more li{margin-bottom:8px}
+.tl-more li::marker{color:var(--amber-dim)}
+.tl-more li:last-child{margin-bottom:0}
+@media(max-width:700px){.timeline{padding-left:24px}.timeline::before{left:3px}.tl-dot{left:-24px}
+  .tl-head{flex-direction:column;gap:10px}.tl-when{text-align:left}.tl-card{padding:20px}}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0;padding-bottom:0}
+.job .meta{font:400 .76rem/1.7 var(--mono);color:var(--faint);letter-spacing:.04em}
+.job .meta .co{display:block;color:var(--dim);margin-top:5px}
+.job h3{font-size:1.28rem;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.job ul{margin:0;padding-left:17px;color:var(--dim)}
+.job li{margin-bottom:8px}
+.job li::marker{color:var(--amber-dim)}
+.job li:last-child{margin-bottom:0}
+.job strong{color:var(--text);font-weight:600}
+.pill{display:inline-block;margin-left:8px;font:500 .64rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 8px;vertical-align:3px}
+@media(max-width:780px){.job{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <p class="eyebrow">Education and experience</p>
+    <h2 class="statement" style="max-width:21ch;margin-bottom:46px">From writing software to governing the numbers it produces.</h2>
+    <div class="timeline">
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>Business Analytics Specialist</h3>
+              <p class="tl-org">Eurocell</p>
+              <p class="tl-meta">Full-time · England</p>
+            </div>
+            <div class="tl-when">Apr 2026 to present</div>
+          </div>
+          <p class="tl-sum">Half of a two-person BI function building reporting capability from scratch across an IFS Cloud and GenetiQ migration.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Turn requirements from sales, finance, procurement and operations into working report logic, agreeing definitions for critical measures and documenting the rules so outputs are repeatable.</li><li>Build SQL-backed Workflow Queries, DataDrills and Control Desks with calculated measures and interactive drill-downs.</li><li>Trace UAT defects and reconciliation failures to root cause, finding where mapping breaks between source and reporting layers.</li><li>Escalate integrity risks to report owners rather than working around them, including problems found in reporting that already existed.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>AI &amp; Software Engineer</h3>
+              <p class="tl-org">Safety app portfolio</p>
+              <p class="tl-meta">Contract · United Kingdom</p>
+            </div>
+            <div class="tl-when">Aug 2026 to present</div>
+          </div>
+          <p class="tl-sum">Four live public-safety Android applications on Firebase, with LLM-assisted classification behind a human approval gate.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Designed and delivered a fully isolated test environment, with a separate Firebase project, application identity and test branding, so development can never reach production users.</li><li>Built source ingestion, incident classification, severity scoring and location-targeted alerting, with server-side validation of model output.</li><li>Audited API key handling and test configuration, and shaped the technical design around stakeholder requirements and safe rollout.</li><li>Offered the CTO role on the back of this work.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>Data Analyst</h3>
+              <p class="tl-org">Octavian Group</p>
+              <p class="tl-meta">Full-time · England</p>
+            </div>
+            <div class="tl-when">Oct 2025 to Apr 2026</div>
+          </div>
+          <p class="tl-sum">Power BI dashboards and ad hoc analysis supporting management reporting and operational performance reviews.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Cleaned, transformed and analysed data with SQL, Python and Excel, validating inputs before anything reached a report.</li><li>Delivered ad hoc analysis for senior stakeholders, turning complex results into recommendations they could act on.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>Journalist &amp; Editor</h3>
+              <p class="tl-org">Gazettes</p>
+              <p class="tl-meta">Part-time · England</p>
+            </div>
+            <div class="tl-when">Oct 2025 to Apr 2026</div>
+          </div>
+          <p class="tl-sum">Researched, wrote, edited and published digital articles, and automated the triage behind them.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Designed an AI-assisted intake workflow that captured metadata and classified incoming content by theme, cutting manual triage.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>Data Field Analyst</h3>
+              <p class="tl-org">TSMG Holdings</p>
+              <p class="tl-meta">Full-time · England</p>
+            </div>
+            <div class="tl-when">Oct 2024 to Oct 2025</div>
+          </div>
+          <p class="tl-sum">Operational data from nationwide field projects, and the validation controls that made it trustworthy.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Analysed large datasets for accuracy, completeness and consistency before release to reporting.</li><li>Designed automated validation and reconciliation checks that improved reporting accuracy by around 15% and reduced execution gaps.</li><li>Built Excel and Power BI dashboards tracking performance, coverage and data quality, surfacing exceptions for correction.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>MSc Data Science, Distinction</h3>
+              <p class="tl-org">Nottingham Trent University</p>
+              <p class="tl-meta">Postgraduate degree</p>
+            </div>
+            <div class="tl-when">Sept 2023 to Sept 2024<span class="ebadge">Education</span></div>
+          </div>
+          <p class="tl-sum">Machine learning, statistical modelling, natural language processing and big data infrastructure, completed with Distinction.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Modules: applied AI and data mining, statistical data analysis, software engineering, deriving value from data analytics, visualisation, big data infrastructure.</li><li>Dissertation combined NLP-derived sentiment features with historical numerical data, reaching 96% prediction accuracy.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>BEng Electronics &amp; Communication</h3>
+              <p class="tl-org">Visvesvaraya Technological University</p>
+              <p class="tl-meta">Undergraduate degree · India</p>
+            </div>
+            <div class="tl-when">Sept 2019 to July 2023<span class="ebadge">Education</span></div>
+          </div>
+          <p class="tl-sum">CGPA 8.79/10, equivalent to a UK 2:1, with a £2,000 national scholarship.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Artificial intelligence, digital signal processing, analog and digital communication, IoT and computer networks.</li><li>Awarded a £2,000 scholarship for ranking in the top 10% of academic achievers nationwide.</li><li>Head of the Data Science Club; Head of the Fashion Team.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>Junior Software Developer</h3>
+              <p class="tl-org">Rail Wheel Factory</p>
+              <p class="tl-meta">Full-time · India</p>
+            </div>
+            <div class="tl-when">Apr 2022 to Oct 2022</div>
+          </div>
+          <p class="tl-sum">Production web application for a Programming &amp; Management System serving 500+ users.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Built and optimised features contributing to a 25% cut in project delivery time.</li><li>Wrote Python and SQL for application logic and database management, and led group discussions to keep delivery aligned.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <h3>Python Developer Intern</h3>
+              <p class="tl-org">Infidata Ltd</p>
+              <p class="tl-meta">Internship · India</p>
+            </div>
+            <div class="tl-when">Mar 2021 to Dec 2021</div>
+          </div>
+          <p class="tl-sum">Ten or more Python projects across front-end and back-end development.</p>
+          <details class="tl-more">
+            <summary>Show more</summary>
+            <ul><li>Explained complex technical concepts in plain language to colleagues and clients.</li></ul>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.subhead{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:26px 0 2px}
+.subhead span{font:500 .66rem/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);min-width:0}
+.subhead i{flex:1 1 12px;min-width:0;height:1px;background:var(--line)}
+@media(max-width:620px){.subhead{gap:10px}.subhead span{letter-spacing:.1em}}
+@media(max-width:430px){.subhead i{display:none}}
+.pcard.early{padding:20px}
+.pcard.early .media{height:132px}
+.pcard.early h3{font-size:1rem}
+.pcard.early p{font-size:.88rem}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--amber-dim);transform:translateY(-2px)}
+.pcard .media{position:relative;height:168px;border-radius:10px;overflow:hidden;background:#0e1216;border:1px solid var(--line);margin-bottom:18px}
+.mchrome{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#10151a;border-bottom:1px solid var(--line)}
+.mchrome i{width:7px;height:7px;border-radius:50%;background:#2b333b;flex:none}
+.mchrome span{font:400 .62rem/1 var(--mono);color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbody{padding:12px 13px;display:grid;gap:9px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 .68rem/1.2 var(--mono);color:var(--dim)}
+.mrow b{color:var(--text);font-weight:500}
+.mrow b.hi{color:var(--amber)}
+.mbar{height:6px;border-radius:999px;background:#1b2026;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--amber);border-radius:999px}
+.mbar i.lo{background:#5d5340}
+.mtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mtile{background:#131920;border:1px solid var(--line);border-radius:7px;padding:8px 9px}
+.mtile b{display:block;font:700 .92rem/1 var(--sans);color:var(--amber);font-variant-numeric:tabular-nums}
+.mtile span{display:block;margin-top:4px;font:400 .56rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.pcard .tag-top{font:500 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.pcard h3{font-size:1.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:11px}
+.pcard p{margin:0 0 18px;font-size:.92rem;color:var(--dim)}
+.pcard .hit{color:var(--amber);font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{font:400 .7rem/1 var(--mono);padding:6px 9px;border-radius:7px;background:var(--raised);color:var(--dim);white-space:nowrap}
+.repo{margin-top:14px;font:500 .84rem/1 var(--sans);color:var(--amber);text-decoration:none}
+.repo:hover{text-decoration:underline}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <div class="pgrid">
+
+      <article class="pcard">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>reconcile · source vs report</span></div><div class="mbody"><div class="mrow"><span>Keys matched</span><b>11 of 12</b></div><div class="mbar"><i style="width:92%"></i></div><div class="mrow"><span>Missing from report</span><b class="hi">1</b></div><div class="mrow"><span>Duplicate keys</span><b class="hi">1</b></div><div class="mtiles"><div class="mtile"><b>−£420</b><span>Net variance</span></div><div class="mtile"><b>£3,720</b><span>Gross variance</span></div></div></div></div>
+        <div class="tag-top">Data quality · Live tool</div>
+        <h3>Reconciliation checker</h3>
+        <p>Two extracts of the same thing that don't agree. Drop in a source and a reporting export and it finds rows missing on either side, keys counted twice, and values that differ beyond tolerance, then separates <span class="hit">net variance from gross</span>, because a total that balances is not the same as a report that is right. Key normalisation recovers false mismatches caused by stray spaces and casing.</p>
+        <div class="stack"><span>CSV parsing</span><span>Reconciliation</span><span>Variance analysis</span><span>Tolerance</span></div>
+        <a class="repo" href="/tools/reconciliation/">See it live →</a>
+      </article>
+
+      <article class="pcard">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>predict.py · results</span></div><div class="mbody"><svg viewBox="0 0 300 58" style="width:100%;height:58px" role="img" aria-label="Predicted versus actual price line chart"><path d="M0 46 L34 40 L68 43 L102 28 L136 32 L170 18 L204 24 L238 11 L272 15 L300 9 V58 H0Z" fill="var(--amber)" opacity=".10"/><polyline points="0,46 34,40 68,43 102,28 136,32 170,18 204,24 238,11 272,15 300,9" fill="none" stroke="var(--amber)" stroke-width="2"/><polyline points="0,49 34,42 68,41 102,32 136,30 170,22 204,21 238,15 272,13 300,12" fill="none" stroke="#38424c" stroke-width="1.5" stroke-dasharray="4 3"/></svg><div class="mtiles"><div class="mtile"><b>96%</b><span>Accuracy</span></div><div class="mtile"><b>+15%</b><span>vs baseline</span></div></div></div></div>
+        <div class="tag-top">Machine learning · NLP</div>
+        <h3>Stock price prediction with sentiment analysis</h3>
+        <p>An end-to-end pipeline predicting prices for Amazon, Google, Apple, Tesla, Verizon and Coca-Cola, fusing sentiment features drawn from unstructured social text with historical price data. NLTK and VADER for emotion detection and polarity scoring. <span class="hit">96% prediction accuracy; forecasts improved 15%.</span></p>
+        <div class="stack"><span>Python</span><span>NLTK</span><span>VADER</span><span>Pandas</span><span>Seaborn</span></div>
+        <a class="repo" href="/tools/sentiment/">See it live →</a>
+        <a class="repo" href="https://github.com/NeethushreeKumar/Stock-Price-Prediction-using-Sentiment-analysis" style="margin-left:14px">Repository →</a>
+      </article>
+
+      <article class="pcard">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>model_comparison.ipynb</span></div><div class="mbody"><div class="mrow"><span>SVM</span><b class="hi">99.37%</b></div><div class="mbar"><i style="width:99%"></i></div><div class="mrow"><span>MLP</span><b>Compared</b></div><div class="mbar"><i class="lo" style="width:62%"></i></div><div class="mrow"><span>CNN</span><b>Compared</b></div><div class="mbar"><i class="lo" style="width:62%"></i></div><div class="mrow"><span>Clustering</span><b>DBSCAN</b></div></div></div>
+        <div class="tag-top">Classification · Healthcare</div>
+        <h3>AI techniques for body composition monitoring</h3>
+        <p>Classified individuals into body fat percentage bands, comparing SVM, MLP and CNN architectures with missing-value handling, outlier detection and feature scaling. DBSCAN used to assess cluster separation. <span class="hit">SVM reached 99.37% accuracy</span>, narrowly ahead of MLP and CNN.</p>
+        <div class="stack"><span>Scikit-learn</span><span>SVM</span><span>MLP</span><span>CNN</span><span>DBSCAN</span></div>
+        <a class="repo" href="https://github.com/NeethushreeKumar/AI-Techniques-for-Accurate-Body-Composition-Monitoring">View repository →</a>
+      </article>
+
+      <article class="pcard">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>analysis.R · console</span></div><div class="mbody"><svg viewBox="0 0 300 52" style="width:100%;height:52px" role="img" aria-label="Box plots by region"><g><line x1="42" y1="6" x2="42" y2="46" stroke="#38424c" stroke-width="1.5"/><rect x="31" y="16" width="22" height="18" rx="2" fill="var(--amber)" fill-opacity=".16" stroke="var(--amber)" stroke-width="1.5"/><line x1="31" y1="25" x2="53" y2="25" stroke="var(--amber)" stroke-width="2"/></g><g><line x1="112" y1="12" x2="112" y2="49" stroke="#38424c" stroke-width="1.5"/><rect x="101" y="22" width="22" height="14" rx="2" fill="var(--amber)" fill-opacity=".16" stroke="var(--amber)" stroke-width="1.5"/><line x1="101" y1="28" x2="123" y2="28" stroke="var(--amber)" stroke-width="2"/></g><g><line x1="182" y1="3" x2="182" y2="43" stroke="#38424c" stroke-width="1.5"/><rect x="171" y="13" width="22" height="17" rx="2" fill="var(--amber)" fill-opacity=".16" stroke="var(--amber)" stroke-width="1.5"/><line x1="171" y1="21" x2="193" y2="21" stroke="var(--amber)" stroke-width="2"/></g><g><line x1="252" y1="16" x2="252" y2="50" stroke="#38424c" stroke-width="1.5"/><rect x="241" y="26" width="22" height="14" rx="2" fill="var(--amber)" fill-opacity=".16" stroke="var(--amber)" stroke-width="1.5"/><line x1="241" y1="33" x2="263" y2="33" stroke="var(--amber)" stroke-width="2"/></g></svg><div class="mrow"><span>Kruskal-Wallis</span><b class="hi">p &lt; 0.001</b></div></div></div>
+        <div class="tag-top">Statistics · R</div>
+        <h3>Regional variation in health insurance charges</h3>
+        <p>A statistical study of how age, BMI and smoking status drive insurance charges. Pearson correlation and Fisher's exact tests alongside Random Forest and linear regression, with Kruskal-Wallis and Dunn's tests isolating significant regional variation.</p>
+        <div class="stack"><span>R</span><span>ggplot2</span><span>Random Forest</span><span>Hypothesis testing</span></div>
+      </article>
+
+      <article class="pcard">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>architecture · layers</span></div><div class="mbody"><div class="mrow"><span>Consumption</span><b>BI · ML · API</b></div><div class="mbar"><i class="lo" style="width:100%"></i></div><div class="mrow"><span>Governed store</span><b class="hi">AWS · IBM Cloud</b></div><div class="mbar"><i style="width:100%"></i></div><div class="mrow"><span>Ingest</span><b>Structured · Semi · Unstructured</b></div><div class="mbar"><i class="lo" style="width:100%"></i></div></div></div>
+        <div class="tag-top">Data strategy · Cloud</div>
+        <h3>Big data management framework for LVMH</h3>
+        <p>A strategy for integrating structured, semi-structured and unstructured data across a luxury-goods multinational: personalised marketing, supply chain optimisation and secure scalable storage, grounded in an analysis of the group's existing data dynamics.</p>
+        <div class="stack"><span>AWS</span><span>IBM Cloud</span><span>Architecture</span><span>Governance</span></div>
+        <a class="repo" href="https://github.com/NeethushreeKumar/Advancing-Big-Data-Management-at-LVMH-A-Strategic-Framework">View repository →</a>
+      </article>
+
+      <article class="pcard">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>operating model</span></div><div class="mbody"><div class="mtiles"><div class="mtile"><b>Mfg</b><span>Production</span></div><div class="mtile"><b>Mktg</b><span>Customer</span></div><div class="mtile"><b>R&amp;D</b><span>Innovation</span></div><div class="mtile"><b>Kaizen</b><span>Improvement</span></div></div></div></div>
+        <div class="tag-top">Data strategy · Operations</div>
+        <h3>Big data management framework for Toyota</h3>
+        <p>A framework spanning manufacturing, marketing and R&amp;D, using tailored dashboards to optimise production, analyse customer data and feed product innovation. Lean Six Sigma and Kaizen methods built continuous improvement into the operating model.</p>
+        <div class="stack"><span>Dashboard design</span><span>Lean Six Sigma</span><span>Kaizen</span></div>
+      </article>
+
+      <div class="subhead"><span>Earlier work · university and engineering foundations</span><i></i></div>
+
+      <article class="pcard early">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>field sensors · live</span></div><div class="mbody"><div class="mrow"><span>Nodes reporting</span><b>48 / 48</b></div><div class="mrow"><span>Disease detected</span><b class="hi">Block C · row 7</b></div><div class="mbar"><i style="width:72%"></i></div><div class="mtiles"><div class="mtile"><b>+25%</b><span>Detection</span></div><div class="mtile"><b>+30%</b><span>Yield</span></div></div></div></div>
+        <div class="tag-top">AI · IoT</div>
+        <h3>Automated disease detection and fertigation</h3>
+        <p>An AI and IoT system detecting crop disease and managing fertilisation, using intelligent algorithms for real-time analysis and crop-specific care. <span class="hit">Detection accuracy up 25%, crop yield up 30%</span> through optimised fertiliser use.</p>
+        <div class="stack"><span>IoT</span><span>Computer vision</span><span>Real-time</span><span>Agritech</span></div>
+      </article>
+
+      <article class="pcard early">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>ppg monitor</span></div><div class="mbody"><svg viewBox="0 0 300 50" style="width:100%;height:50px" role="img" aria-label="Pulse waveform"><polyline points="0,28 36,28 44,28 50,10 56,44 62,22 74,28 124,28 132,28 138,10 144,44 150,22 162,28 212,28 220,28 226,10 232,44 238,22 250,28 300,28" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round"/></svg><div class="mtiles"><div class="mtile"><b>72 bpm</b><span>Heart rate</span></div><div class="mtile"><b>98%</b><span>SpO₂</span></div></div></div></div>
+        <div class="tag-top">Embedded · Signals</div>
+        <h3>Photoplethysmography with Arduino</h3>
+        <p>A heart-rate monitor measuring pulse and blood oxygen saturation with PPG sensors, an Arduino Uno and a TFT display, raising alerts for tachycardia and bradycardia. Built toward continuous ambulatory monitoring in wearable form.</p>
+        <div class="stack"><span>Arduino</span><span>PPG sensors</span><span>Signal processing</span></div>
+      </article>
+
+      <article class="pcard early">
+        <div class="media"><div class="mchrome"><i></i><i></i><i></i><span>quiz.exe</span></div><div class="mbody"><div class="mrow"><span>Question 4 of 10</span><b>Score 30</b></div><div class="mbar"><i style="width:40%"></i></div><div class="mrow"><span>A · Counter-Strike</span><b class="hi">✓</b></div><div class="mrow"><span>B · Valorant</span><b>·</b></div><div class="mrow"><span>C · Dota 2</span><b>·</b></div></div></div>
+        <div class="tag-top">Software</div>
+        <h3>Esports quiz game in C#</h3>
+        <p>A desktop quiz game with password creation and validation, dynamic question generation and scoring, built around control structures and file I/O for storing quiz data, checking answers and saving scores.</p>
+        <div class="stack"><span>C#</span><span>Game logic</span><span>File I/O</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.skillshell{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.skillnav{display:grid;gap:6px}
+.skillnav button{text-align:left;font:500 1rem/1.3 var(--sans);background:transparent;border:1px solid transparent;
+  color:var(--dim);padding:16px 18px;border-radius:12px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.skillnav button:hover{color:var(--text);border-color:var(--line)}
+.skillnav button[aria-selected="true"]{background:var(--raised);border-color:var(--line);color:var(--text)}
+.skillpane{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.skillpane[hidden]{display:none}
+.skillpane h3{font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:800;letter-spacing:-.025em;margin-bottom:10px}
+.skillpane .sub{margin:0 0 24px;color:var(--dim);font-size:.96rem}
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:24px}
+.flow .node{font:500 .86rem/1 var(--sans);background:var(--raised);border:1px solid var(--line);
+  color:var(--text);padding:11px 16px;border-radius:10px;white-space:nowrap}
+.flow .link{flex:1;min-width:16px;height:1px;background:linear-gradient(90deg,var(--line),var(--amber-dim),var(--line))}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset span{font:400 .84rem/1 var(--sans);background:var(--raised);border:1px solid var(--line);color:var(--dim);
+  padding:10px 14px;border-radius:9px}
+.inpractice{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.inpractice h4{margin:0 0 9px;font:500 .64rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.inpractice p{margin:0;color:var(--dim);font-size:.93rem}
+.skillhint{display:flex;gap:9px;align-items:center;margin:0 0 22px;font-size:.88rem;color:var(--faint)}
+.skillhint i{width:15px;height:15px;border-radius:50%;border:1px solid var(--faint);flex:none;
+  font:500 .62rem/13px var(--mono);text-align:center;font-style:normal}
+@media(max-width:820px){.skillshell{grid-template-columns:1fr}.skillnav{grid-template-columns:1fr}.skillpane{padding:22px}}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:30px}
+.skillgrid h4{margin:0 0 12px;font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.skillgrid ul{margin:0;padding:0;list-style:none}
+.skillgrid li{padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem;color:var(--dim)}
+.skillgrid li:last-child{border-bottom:0}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2 class="statement" style="max-width:22ch;margin-bottom:22px">Grouped by the problems they solve.</h2>
+    <p class="skillhint"><i>i</i>Select a category to see how the tools connect and where I have used them.</p>
+    <div class="skillshell">
+      <div class="skillnav" role="tablist" aria-label="Skill areas">
+        <button type="button" role="tab" aria-selected="true" aria-controls="sk0" id="skt0">Data quality and reconciliation</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="sk1" id="skt1">ERP and business intelligence</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="sk2" id="skt2">AI engineering and automation</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="sk3" id="skt3">Data science and statistics</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="sk4" id="skt4">Platforms and delivery</button>
+      </div>
+      <div>
+      <div class="skillpane" id="sk0" role="tabpanel" aria-labelledby="skt0">
+        <h3>Data quality and reconciliation</h3>
+        <p class="sub">Making sure a number can be trusted before anyone acts on it.</p>
+        <div class="flow"><span class="node">Profile</span><span class="link"></span><span class="node">Validate</span><span class="link"></span><span class="node">Reconcile</span><span class="link"></span><span class="node">Escalate</span></div>
+        <div class="chipset"><span>SQL</span><span>Advanced Excel</span><span>Validation rules</span><span>Control design</span><span>Root cause analysis</span><span>Variance reconciliation</span><span>Data mapping</span><span>Exception reporting</span></div>
+        <div class="inpractice"><h4>In practice</h4><p>Used daily at Eurocell, and the basis of the validation checks that lifted reporting accuracy ~15% at TSMG.</p></div>
+      </div>
+      <div class="skillpane" id="sk1" role="tabpanel" aria-labelledby="skt1" hidden>
+        <h3>ERP and business intelligence</h3>
+        <p class="sub">Turning an ERP migration into reporting people actually use.</p>
+        <div class="flow"><span class="node">Requirements</span><span class="link"></span><span class="node">Model</span><span class="link"></span><span class="node">Build</span><span class="link"></span><span class="node">UAT</span></div>
+        <div class="chipset"><span>IFS Cloud</span><span>GenetiQ (iQ)</span><span>Workflow Queries</span><span>DataDrills</span><span>Control Desks</span><span>Power BI</span><span>DAX</span><span>T-SQL</span></div>
+        <div class="inpractice"><h4>In practice</h4><p>Daily sales, margin, procurement and partner reporting across a multi-branch business.</p></div>
+      </div>
+      <div class="skillpane" id="sk2" role="tabpanel" aria-labelledby="skt2" hidden>
+        <h3>AI engineering and automation</h3>
+        <p class="sub">Shipping AI features that cannot publish something wrong.</p>
+        <div class="flow"><span class="node">Ingest</span><span class="link"></span><span class="node">Classify</span><span class="link"></span><span class="node">Human gate</span><span class="link"></span><span class="node">Publish</span></div>
+        <div class="chipset"><span>Firebase</span><span>Cloud Functions</span><span>Gemini</span><span>Android</span><span>Severity scoring</span><span>Human-in-the-loop</span><span>Structured JSON validation</span><span>API key hygiene</span></div>
+        <div class="inpractice"><h4>In practice</h4><p>Four live public-safety applications, built behind an isolated test environment.</p></div>
+      </div>
+      <div class="skillpane" id="sk3" role="tabpanel" aria-labelledby="skt3" hidden>
+        <h3>Data science and statistics</h3>
+        <p class="sub">Finding the signal, then proving it is really there.</p>
+        <div class="flow"><span class="node">Explore</span><span class="link"></span><span class="node">Engineer</span><span class="link"></span><span class="node">Model</span><span class="link"></span><span class="node">Validate</span></div>
+        <div class="chipset"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>R</span><span>ggplot2</span><span>SVM / MLP / CNN</span><span>NLP and sentiment</span><span>Hypothesis testing</span></div>
+        <div class="inpractice"><h4>In practice</h4><p>MSc Data Science, Distinction. 99.37% classification accuracy; 96% on a sentiment-driven predictive model.</p></div>
+      </div>
+      <div class="skillpane" id="sk4" role="tabpanel" aria-labelledby="skt4" hidden>
+        <h3>Platforms and delivery</h3>
+        <p class="sub">Where the work runs, and how it gets signed off.</p>
+        <div class="flow"><span class="node">Plan</span><span class="link"></span><span class="node">Build</span><span class="link"></span><span class="node">Test</span><span class="link"></span><span class="node">Hand over</span></div>
+        <div class="chipset"><span>Microsoft Fabric</span><span>Azure</span><span>Databricks</span><span>AWS</span><span>Git / GitHub</span><span>Jira</span><span>Process mapping</span><span>Documentation</span></div>
+        <div class="inpractice"><h4>In practice</h4><p>Concurrent workstreams inside a change-delivery programme.</p></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<style>
+.edu-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.ed{margin-bottom:28px}
+.ed:last-child{margin-bottom:0}
+.ed h3{font-size:1.08rem;font-weight:700;letter-spacing:-.015em}
+.ed .where{font:400 .76rem/1.7 var(--mono);color:var(--faint);margin:5px 0 10px}
+.ed ul{margin:0;padding-left:17px;color:var(--dim);font-size:.93rem}
+.ed li{margin-bottom:6px}
+.ed li::marker{color:var(--amber-dim)}
+.certs{list-style:none;margin:0;padding:0}
+.certs li{padding:13px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.certs li:last-child{border-bottom:0}
+.certs em{display:block;font:400 .72rem/1.6 var(--mono);color:var(--faint);font-style:normal;margin-top:3px}
+@media(max-width:860px){.edu-grid{grid-template-columns:1fr;gap:38px}}
+</style>
+<section class="band">
+  <div class="wrap edu-grid">
+    <div>
+      <p class="eyebrow">Certificates</p>
+      <ul class="certs">
+        <li>Finance for Non-Financial Professionals<em>University of California</em></li>
+        <li>Programming &amp; Management System Service<em>Rail Wheel Factory</em></li>
+        <li>Programming with Python<em>Internshala</em></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Volunteering</p>
+      <ul class="certs">
+        <li>Fundraising volunteer<em>Prasanth Chakravarthy Old Age Home: meals and essential supplies</em></li>
+        <li>NSS activity volunteer<em>Swachh Bharat Abhiyan, AICTE Activity Point Programme</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:92px 0 100px;text-align:center}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:18px}
+.contact p{margin:0 auto 32px;max-width:46ch;color:var(--dim)}
+.clinks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.refs{margin:34px auto 0;font:400 .8rem/1.7 var(--mono);color:var(--faint);max-width:52ch}
+.foot{padding:24px 0 40px;text-align:center;font:400 .74rem/1.6 var(--mono);color:var(--faint)}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk.</h2>
+    <div class="clinks">
+      <a class="btn btn-primary" href="mailto:neethugowda1201@gmail.com">neethugowda1201@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/neethushree-kumar-055134246/">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/NeethushreeKumar?tab=repositories">GitHub</a>
+    </div>
+    <p class="refs">Former managers will be happy to give a reference.</p>
+  </div>
+  <p class="foot">Manchester, United Kingdom</p>
+</section>
+
+<script type="module">
+/* ---- Ask: pre-written answer bank, matched by keyword ---- */
+const ANSWERS = [
+  { id:'sponsorship', w:3,
+    k:['sponsor','sponsorship','visa','right to work','work permit','authorisation','authorization','eligible to work','skilled worker'],
+    a:"Work authorisation is best discussed directly. Email neethugowda1201@gmail.com and Neethushree will answer straight away. She's open about it and would rather settle it early than waste anyone's time." },
+
+  { id:'erp', w:5,
+    k:['erp','ifs','genetiq','intact','migration','workflow quer','datadrill','control desk','enterprise system','erp reporting'],
+    a:"She works inside a live enterprise ERP migration at Eurocell, across both IFS Cloud and GenetiQ. She builds SQL-backed Workflow Queries, DataDrills and Control Desks, turns requirements from sales, finance, procurement and operations into report logic, and traces UAT defects and reconciliation failures back to root cause. Very few analysts have hands-on reporting experience across two ERP platforms during a migration, and it's the most distinctive thing on her CV." },
+
+  { id:'dq', w:3,
+    k:['data quality','quality','reconcil','validat','accuracy','integrity','cleans','profiling','discrepanc','governance','control'],
+    a:"Data quality is the core of what she does. She designs profiling and validation rules, builds reconciliation checks between source and reporting systems, and investigates discrepancies back to root cause rather than patching the output, including in reports she didn't build. At TSMG Holdings her automated validation and reconciliation checks improved reporting accuracy by around 15%. Her working rule is to fix at source and escalate, not to quietly correct the number." },
+
+  { id:'safety', w:3,
+    k:['safety app','safety application','android','firebase','public safety','student safety','mobile app','alerting','moderation'],
+    a:"On contract since August 2026 she engineers four live public-safety Android applications on Firebase, using LLM-assisted classification and moderation. She built source ingestion, incident classification, severity scoring from 1 to 10, de-duplication and location-targeted alerting, with a mandatory human approval gate above a severity threshold and server-side validation of model output. She also delivered a fully isolated test environment, with a separate Firebase project, application identity and branding, so development can never reach real users. She was offered the CTO role on the back of that work." },
+
+  { id:'ai', w:2,
+    k:['ai','llm','genai','generative','machine learning','ml','model','classification','nlp','sentiment','language model'],
+    a:"Two strands. In production she uses LLMs for incident classification, severity scoring and content moderation on live public-safety apps, always with server-side validation of model output and a human approval gate for anything serious. Academically, her MSc work covered predictive modelling with NLP-derived sentiment features (96% accuracy) and a comparison of SVM, MLP and CNN architectures for classification (99.37% with SVM). She treats model output as something to be checked, not trusted." },
+
+  { id:'sql', w:3,
+    k:['sql','t-sql','postgres','mysql','query','queries','database','stored procedure','joins'],
+    a:"SQL is her strongest technical skill and what she uses most. T-SQL, PostgreSQL and MySQL, used for extracting, transforming, reconciling and validating data across ERP and reporting systems, and tracing where mappings break between them. Most of her reporting work sits on SQL she has written and optimised herself." },
+
+  { id:'powerbi', w:3,
+    k:['power bi','powerbi','dax','dashboard','visuali','tableau'],
+    a:"She builds Power BI dashboards with DAX, and has done at Eurocell, Octavian Group and TSMG Holdings. But she'd tell you the dashboard is the easy part. The work that matters is agreeing what a measure should actually mean, documenting the rules, and making sure the number survives scrutiny. A dashboard nobody trusts is worse than no dashboard." },
+
+  { id:'python', w:3,
+    k:['python','pandas','numpy','scikit','script','automation','automate'],
+    a:"Python with Pandas, NumPy and Scikit-learn, used for data transformation, validation and modelling. She also has a software engineering background, a junior developer role and a Python internship before moving into data, which shows in how she writes and maintains analytical code: version controlled, documented, and tested rather than thrown together." },
+
+  { id:'r', w:3,
+    k:[' r ','r language','rstudio','posit','statistical test','kruskal','dunn','hypothesis'],
+    a:"She has used R professionally, though less than SQL and Python. She'd describe it as working knowledge rather than her primary language. Her MSc work in R included a study of regional variation in health insurance charges using Kruskal-Wallis and Dunn's tests." },
+
+  { id:'cloud', w:2,
+    k:['fabric','azure','databricks','aws','cloud','etl','warehouse','lakehouse'],
+    a:"Microsoft Fabric and Azure day to day, plus Databricks and some AWS. She builds and maintains the pipelines feeding commercial and operational reporting, sourcing from two ERP platforms into Fabric and Power BI, with scheduled refresh and built-in reconciliation checks so discrepancies surface before users see them." },
+
+  { id:'excel', w:3,
+    k:['excel','spreadsheet','vlookup','pivot'],
+    a:"Advanced Excel: complex formulas and data modelling, not just pivot tables. It's still how a lot of the business prefers to receive things, so she treats it as a real delivery format rather than a fallback." },
+
+  { id:'education', w:3,
+    k:['education','degree','msc','masters','university','qualification','studied','academic','bsc','beng','grade'],
+    a:"MSc Data Science with Distinction from Nottingham Trent University (2024), covering applied AI and data mining, statistical analysis, software engineering, visualisation and big data infrastructure. Before that, a BEng in Electronics and Communication Engineering at Visvesvaraya Technological University, graded 8.79/10, a UK 2:1 equivalent, with a £2,000 scholarship for finishing in the top 10% nationally." },
+
+  { id:'current', w:2,
+    k:['current','now','doing now','eurocell','present role','present job','day to day','day-to-day','responsib'],
+    a:"She's a Business Analytics Specialist at Eurocell, since April 2026. She's one of two people building a BI function from scratch, inside an enterprise ERP migration to IFS Cloud and GenetiQ. That means building the reporting layer, agreeing definitions for critical measures with the business, and resolving the data problems a migration throws up. Alongside that she engineers AI-assisted public-safety applications on contract." },
+
+  { id:'experience', w:2,
+    k:['how long','years','experience','seniority','level','career','background','history'],
+    a:"Around four to five years across software development, analytics and business intelligence. She started as a junior software developer and Python intern in India, moved into data analysis at TSMG Holdings and Octavian Group, and is now a Business Analytics Specialist at Eurocell. The engineering background is part of why she approaches reporting as a system to be built properly rather than a set of files to be produced." },
+
+  { id:'location', w:3,
+    k:['where','located','location','based','manchester','relocat','remote','hybrid','on-site','onsite','office','commut','travel'],
+    a:"She's based in Manchester. She's open to on-site, hybrid or remote, and will consider roles elsewhere in the UK for the right fit, particularly ERP and enterprise software roles, where the specialism matters more than the postcode." },
+
+  { id:'availability', w:3,
+    k:['available','availability','notice','start date','when can','join','how soon'],
+    a:"One month's notice, and she's available from mid-February. For anything more specific, email neethugowda1201@gmail.com." },
+
+  { id:'salary', w:3,
+    k:['salary','pay ','paid','package','compensation','day rate','how much does she cost','how much is she','what does she earn'],
+    a:"Best discussed directly. Email neethugowda1201@gmail.com and she'll be straightforward about it." },
+
+  { id:'references', w:3,
+    k:['reference','referee','recommend','vouch','testimonial'],
+    a:"Her current and former managers are happy to provide references. Email neethugowda1201@gmail.com and she'll put you in touch." },
+
+  { id:'contact', w:3,
+    k:['contact','email','reach','get in touch','linkedin','phone','call','speak','hire','interview'],
+    a:"Email neethugowda1201@gmail.com, which is the fastest route and she answers quickly. Her LinkedIn and GitHub are linked at the bottom of this page." },
+
+  { id:'tools', w:3,
+    k:['live tool','demo','try','interactive','built on this site','see it live','working example'],
+    a:"Three, all running in your browser with nothing to install. A reconciliation checker that compares a source extract against a reporting extract and separates net variance from gross. A data quality profiler that reports completeness, duplicates, type consistency and outliers in a CSV you supply. And a sentiment scorer demonstrating lexicon-and-rules polarity with negation and intensifier handling. They're linked from the projects section. They're small, but they're real, and you can break them if you try." },
+
+  { id:'projects', w:2,
+    k:['project','portfolio','github','repo','code','built','side project'],
+    a:"Her MSc projects included stock price prediction using sentiment analysis (96% accuracy), body composition classification comparing SVM, MLP and CNN (99.37% with SVM), and big data management frameworks for LVMH and Toyota. Earlier engineering work included AI and IoT crop disease detection with fertigation control, a photoplethysmography heart-rate monitor on Arduino, and an esports quiz game in C#. Code is on GitHub, linked at the bottom of this page." },
+
+  { id:'fit-analyst', w:2,
+    k:['data analyst','analyst role','business analyst','reporting analyst','good fit','suitable','right person','would she suit','match'],
+    a:"Strong fit. She does the analyst job as it's actually scoped in most organisations: SQL against enterprise systems, dashboards people rely on, ad hoc analysis for senior stakeholders, and the unglamorous work of making sure the numbers reconcile. Where she's stronger than most is the ERP side. She's worked inside a migration across two platforms, which is where most reporting problems originate." },
+
+  { id:'fit-bi', w:2,
+    k:['bi role','business intelligence','bi analyst','bi developer','bi specialist'],
+    a:"This is exactly her current role. At Eurocell she's one of two people building a BI function from the ground up, setting the standards and conventions as well as building the reports. If you're hiring into a team that's early or needs rebuilding rather than one that's already mature, that's the situation she already knows how to work in." },
+
+  { id:'fit-quality', w:2,
+    k:['data quality role','quality analyst','data governance','governance role','steward'],
+    a:"A natural fit, and arguably where she's most differentiated. Profiling, validation rules, reconciliation frameworks and root cause investigation are what she does, and she has the instinct that matters most in the job: escalating a discrepancy rather than quietly correcting it, even when it's inconvenient and even when the report belongs to someone else." },
+
+  { id:'fit-engineer', w:4,
+    k:['data engineer','engineering role','pipeline','platform role','data engineering'],
+    a:"Plausible, with one honest caveat. She builds and maintains production pipelines in SQL and Python across ERP sources into Microsoft Fabric, with scheduled refresh and validation built in, so the substance is there. But her job title has been analyst rather than data engineer, and streaming and event tooling aren't part of her current stack. Worth a conversation if you can take someone strong on data modelling, SQL and data quality who'd be new to the streaming side." },
+
+  { id:'strength', w:2,
+    k:['strongest','best at','strength','good at','stand out','differenti','unique','special'],
+    a:"SQL, and the judgement around it. The technical answer is that she's strongest in SQL against complex enterprise data. The more useful answer is that she's unusually willing to stop and establish what a number actually means before building anything on it, and to say so when something doesn't reconcile. That's the habit that keeps reporting trustworthy, and it's rarer than the technical skill." },
+
+  { id:'weakness', w:2,
+    k:['weakness','gap','lacking','not have','downside','limitation','concern','risk'],
+    a:"She'd tell you herself: her title has been analyst rather than engineer, so streaming and event-driven tooling aren't part of her stack yet, and R is working knowledge rather than a primary language. She'd rather say that upfront than be found out in a technical interview. Email her and she'll give you a straight answer on anything specific." },
+
+  { id:'how-she-works', w:2,
+    k:['how does she work','approach','method','philosophy','style','principle','way of working','process'],
+    a:"Four habits, consistently. Agree the definition before building the measure. Fix discrepancies at source and escalate rather than patch, including in other people's reports. Make the unsafe path impossible rather than merely unlikely. And document the logic and exclusions so the report survives whoever inherits it." },
+
+  { id:'stakeholders', w:2,
+    k:['stakeholder','communicat','non-technical','explain','present','collaborat','team','people skills','soft skill'],
+    a:"A good part of her job is translation. She gathers requirements from sales, finance, procurement and operations, works out what they actually need as opposed to the report they asked for, and explains technical findings in language that makes sense to people who don't work in data. She also spent time as an editor and journalist, which shows in how clearly she writes things down." },
+
+  { id:'why-looking', w:2,
+    k:['why leaving','why looking','why move','looking to move','looking to leave','motivation','what does she want','what is she looking','new role','change job','next role','why is she looking'],
+    a:"She's drawn to roles where the reporting is relied on but hasn't been built properly yet. Most of what she's done at Eurocell has been taking something she inherited, whether a report nobody trusted, a reconciliation done by hand or a dashboard answering the wrong question, and leaving it better than she found it. That's the work she wants more of." },
+
+  { id:'cto', w:3,
+    k:['cto','leadership','lead','manage','promotion','offered'],
+    a:"She was offered the CTO role at the company behind the public-safety applications, on the strength of the AI engineering work she delivered there. She's happy to talk about it, though she's currently looking at hands-on data roles rather than management." }
+];
+
+const FALLBACK = "That's not something covered here, and it's better answered directly than guessed at. Email neethugowda1201@gmail.com and Neethushree will reply herself. You could also try asking about her ERP work, data quality, the safety apps, her technical skills, or whether she'd fit a role you're hiring for.";
+
+const panel = document.getElementById('askPanel');
+const form = document.getElementById('askForm');
+const input = document.getElementById('askInput');
+const send = document.getElementById('askSend');
+const out = document.getElementById('askAnswer');
+const chips = document.getElementById('askChips');
+const askSection = document.getElementById('ask');
+
+let busy = false, typeTimer = null;
+
+if (panel) panel.hidden = false;
+
+function matchAnswer(q) {
+  const s = ' ' + q.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  let best = null, bestScore = 0;
+  for (const entry of ANSWERS) {
+    let score = 0;
+    for (const key of entry.k) {
+      if (s.indexOf(key.toLowerCase()) !== -1) score += (entry.w || 1) * (key.length > 6 ? 2 : 1);
+    }
+    if (score > bestScore) { bestScore = score; best = entry; }
+  }
+  return bestScore >= 2 ? best.a : FALLBACK;
+}
+
+function typeOut(text) {
+  if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { out.textContent = text; busy = false; send.disabled = false; return; }
+  out.textContent = '';
+  let i = 0;
+  const step = Math.max(2, Math.round(text.length / 150));
+  typeTimer = setInterval(() => {
+    i += step;
+    out.textContent = text.slice(0, i);
+    if (i >= text.length) {
+      clearInterval(typeTimer); typeTimer = null;
+      out.textContent = text;
+      busy = false; send.disabled = false;
+    }
+  }, 16);
+}
+
+async function ask(question) {
+  if (busy || !question.trim()) return;
+  busy = true; send.disabled = true;
+  out.textContent = 'Thinking…';
+  const answer = matchAnswer(question);
+  setTimeout(() => typeOut(answer), 260);
+}
+
+/* ---- dashboard tabs ---- */
+(function(){
+  const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+  if (!tabs.length) return;
+  function select(tab){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => select(t)));
+  tabs.forEach((t,i) => t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); select(next);
+  }));
+})();
+
+/* ---- skills category tabs ---- */
+(function(){
+  const tabs = Array.from(document.querySelectorAll('.skillnav [role="tab"]'));
+  if (!tabs.length) return;
+  function select(tab){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      const pane = document.getElementById(t.getAttribute('aria-controls'));
+      if (pane) pane.hidden = !on;
+    });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => select(t)));
+  tabs.forEach((t,i) => t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const next = tabs[(i + (e.key === 'ArrowDown' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); select(next);
+  }));
+})();
+
+/* ---- nav active state ---- */
+(function(){
+  const links = Array.from(document.querySelectorAll('.navlinks a[href^="#"]'));
+  const map = new Map();
+  links.forEach(a => {
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) map.set(el, a);
+  });
+  if (!map.size || !('IntersectionObserver' in window)) return;
+  let current = null;
+  const io = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting)
+      .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    const link = map.get(visible.target);
+    if (!link || link === current) return;
+    links.forEach(a => a.classList.remove('active'));
+    link.classList.add('active');
+    current = link;
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, .25, .6] });
+  map.forEach((_, el) => io.observe(el));
+})();
+
+form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+chips.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  input.value = b.textContent;
+  ask(b.textContent);
+});
+</script>
+
+</body>
+</html>
